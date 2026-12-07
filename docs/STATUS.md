@@ -1,0 +1,12 @@
+# STATUS — sias6
+
+Diperbarui: 2026-12-07
+Fase aktif: 0 — scaffold selesai
+Selesai: scaffold lokal (Laravel, SQLite, admin, tes bawaan)
+Berikutnya: Fase 1 — fondasi (auth, role, layout, migrasi awal)
+Keputusan penting: —
+Tes terakhir: —
+Blocker: —
+
+Aturan: maksimal 40 baris. Timpa isinya setiap akhir fase, jangan menambah
+histori. Detail panjang masuk `docs/KONTRAK.md` atau commit message.
