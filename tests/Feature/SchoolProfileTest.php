@@ -112,6 +112,11 @@ class SchoolProfileTest extends TestCase
         [$width, $height] = getimagesize($stored);
         $this->assertLessThanOrEqual(120, $width);
         $this->assertLessThanOrEqual(120, $height);
+
+        $storedImage = imagecreatefrompng($stored);
+        $cornerAlpha = (imagecolorat($storedImage, 0, 0) >> 24) & 0x7F;
+        imagedestroy($storedImage);
+        $this->assertGreaterThanOrEqual(100, $cornerAlpha);
         @unlink($temp);
     }
 

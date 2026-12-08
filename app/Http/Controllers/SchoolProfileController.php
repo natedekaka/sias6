@@ -120,6 +120,9 @@ class SchoolProfileController extends Controller
         imagedestroy($image);
 
         if ($cropped !== false) {
+            // Wajib: tanpa ini piksel transparan tersimpan sebagai hitam pekat.
+            imagealphablending($cropped, false);
+            imagesavealpha($cropped, true);
             match ($extension) {
                 'png' => imagepng($cropped, $path, 6),
                 'webp' => imagewebp($cropped, $path, 90),
