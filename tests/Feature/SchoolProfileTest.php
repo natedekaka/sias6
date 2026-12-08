@@ -83,6 +83,38 @@ class SchoolProfileTest extends TestCase
         Storage::disk('public')->assertExists($profile->logo_path);
     }
 
+    public function test_logo_dengan_padding_transparan_dipotong_saat_diunggah(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->admin()->create();
+
+        $image = imagecreatetruecolor(200, 200);
+        $transparent = imagecolorallocatealpha($image, 0, 0, 0, 127);
+        imagefill($image, 0, 0, $transparent);
+        $red = imagecolorallocate($image, 220, 30, 30);
+        imagefilledrectangle($image, 50, 50, 149, 149, $red);
+        imagesavealpha($image, true);
+        $temp = tempnam(sys_get_temp_dir(), 'sias6-logo-').'.png';
+        imagepng($image, $temp);
+        imagedestroy($image);
+
+        $logo = new UploadedFile($temp, 'logo.png', 'image/png', null, true);
+
+        $this->actingAs($admin)
+            ->put(route('admin.school-profile.update'), [
+                'school_name' => 'SMA Negeri 6 Cimahi',
+                'app_name' => 'SIAS6',
+                'logo' => $logo,
+            ])
+            ->assertRedirect(route('admin.school-profile.edit'));
+
+        $stored = Storage::disk('public')->path(SchoolProfile::current()->logo_path);
+        [$width, $height] = getimagesize($stored);
+        $this->assertLessThanOrEqual(120, $width);
+        $this->assertLessThanOrEqual(120, $height);
+        @unlink($temp);
+    }
+
     public function test_admin_dapat_menghapus_logo_sekolah(): void
     {
         Storage::fake('public');
