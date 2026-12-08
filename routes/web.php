@@ -8,6 +8,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\HolidayController;
 use App\Http\Controllers\RombelController;
+use App\Http\Controllers\SchoolReportController;
 use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\StudentImportController;
@@ -52,6 +53,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/absensi/{rombel}', [AttendanceController::class, 'store'])->name('attendance.store');
     Route::get('/absensi/{rombel}/rekap', [AttendanceReportController::class, 'daily'])->name('attendance.report.daily');
     Route::get('/absensi/{rombel}/rekap-bulanan', [AttendanceReportController::class, 'monthly'])->name('attendance.report.monthly');
+    Route::get('/laporan', [SchoolReportController::class, 'index'])->name('reports.school');
+    Route::get('/laporan/export', [SchoolReportController::class, 'export'])->name('reports.school.export');
+    Route::get('/laporan/pdf', [SchoolReportController::class, 'pdf'])->name('reports.school.pdf');
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {

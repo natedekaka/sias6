@@ -61,7 +61,7 @@ class AttendanceReportController extends Controller
 
         $aggregates = Attendance::query()
             ->where('rombel_id', $rombel->id)
-            ->whereBetween('date', [$start->toDateString(), $end->toDateString()])
+            ->betweenDates($start, $end)
             ->selectRaw('student_id, status, COUNT(*) as total')
             ->groupBy('student_id', 'status')
             ->get()
@@ -88,7 +88,7 @@ class AttendanceReportController extends Controller
 
         $recordedDays = Attendance::query()
             ->where('rombel_id', $rombel->id)
-            ->whereBetween('date', [$start->toDateString(), $end->toDateString()])
+            ->betweenDates($start, $end)
             ->distinct()
             ->count('date');
 

@@ -326,6 +326,7 @@ tbody tr:hover {
 
 select,
 input[type="date"],
+input[type="month"],
 input[type="number"],
 input[type="file"] {
     width: 100%;
@@ -338,6 +339,7 @@ input[type="file"] {
 
 select:focus,
 input[type="date"]:focus,
+input[type="month"]:focus,
 input[type="number"]:focus,
 input[type="file"]:focus {
     outline: 2px solid #bfdbfe;
@@ -614,4 +616,15 @@ input[type="file"]:focus {
 
 .status-border-alpa {
     border-left-color: #ef4444;
+}
+
+/* --- Laporan --- */
+.table-wrap tfoot th {
+    background: var(--surface-alt, #f8fafc);
+    border-top: 2px solid var(--border);
+    font-size: 0.8rem;
+}
+
+.table-wrap tfoot td {
+    font-weight: 600;
 }

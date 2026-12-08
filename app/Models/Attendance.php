@@ -3,9 +3,11 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 #[Fillable(['student_id', 'rombel_id', 'date', 'status', 'note', 'recorded_by'])]
 class Attendance extends Model
@@ -62,5 +64,16 @@ class Attendance extends Model
     public function statusLabel(): string
     {
         return self::STATUSES[$this->status] ?? $this->status;
+    }
+
+    /**
+     * Filter tanggal memakai whereDate agar aman untuk SQLite (datetime) dan
+     * MySQL (date), termasuk tanggal terakhir bulan.
+     */
+    public function scopeBetweenDates(Builder $query, Carbon|string $start, Carbon|string $end): Builder
+    {
+        return $query
+            ->whereDate($query->qualifyColumn('date'), '>=', Carbon::parse($start)->toDateString())
+            ->whereDate($query->qualifyColumn('date'), '<=', Carbon::parse($end)->toDateString());
     }
 }

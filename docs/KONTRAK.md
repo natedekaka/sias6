@@ -178,3 +178,39 @@ Operasional & dokumen:
 4. Simpan kontrak final ke `~/Work/sias6/docs/KONTRAK.md`.
 5. Mulai **Fase 1 saja**; laporkan file yang berubah, hasil `./bin/test.sh`,
    dan langkah berikutnya.
+
+## 7. CATATAN IMPLEMENTASI (LOKAL)
+
+Keputusan teknis yang menyimpang dari daftar awal, dengan alasan:
+
+- **Excel memakai `openspout/openspout`**, bukan `phpoffice/phpspreadsheet`.
+  Image PHP standar tidak punya `ext-zip`/`ext-gd`; openspout lebih ringan dan
+  sudah dipakai untuk import. Image lokal `laravel-webapp-php:8.4`
+  (`./bin/build-php-image.sh`) menyediakan `zip` + `gd` bila diperlukan.
+- **Cetak memakai `barryvdh/laravel-dompdf` v3.1** untuk PDF rekap sekolah;
+  halaman rekap di layar tetap memakai CSS biasa.
+- **Zona waktu** `Asia/Jakarta` via `APP_TIMEZONE` (default di `config/app.php`).
+- **Filter status** pada rekap sekolah menampilkan ringkasan per kelas dan
+  rincian baris berstatus tersebut (dipaginasi) serta lembar kedua di Excel.
+- **Backup lokal** berupa salinan `database/database.sqlite` yang di-gzip ke
+  `backups/` (bukan `bin/backup-db.sh` yang khusus MySQL server).
+
+Status DONE WHEN (lokal, Fase 4):
+
+- [x] Admin membuat tahun ajaran/rombel dan memetakan wali kelas & guru piket.
+- [x] Import siswa dari Excel; baris gagal dilaporkan; data valid masuk.
+- [x] Guru Piket mengisi absensi kelasnya hari ini dan ≤ 7 hari lalu.
+- [x] Wali Kelas melihat rekap harian/bulanan kelasnya dan mencetaknya.
+- [x] Kepala Sekolah melihat rekap seluruh sekolah (read-only).
+- [x] Tidak ada akses lintas kelas/peran lewat URL langsung (diuji 403).
+- [x] Validasi menolak absensi ganda dan tanggal di luar ketentuan.
+- [x] `migrate:fresh --seed` sukses dari nol (lokal).
+- [x] `php artisan test` hijau; route:list tanpa error/duplikat.
+- [x] `./bin/status.sh sias6` aktif dan HTTP 200.
+- [x] Rekap memakai agregasi/`with()`; rincian dipaginasi.
+- [x] `.env.example` lengkap; `.env` tidak masuk git.
+- [x] `docs/KONTRAK.md`, `README.md`, kredensial awal terdokumentasi.
+- [x] Port lokal tercatat di `config/ports.local.tsv`.
+- [x] Backup SQLite lokal dibuat.
+- [ ] Migrasi diuji ulang di server MySQL (menunggu Fase 5/deploy).
+- [ ] Port server & daftar aplikasi server (menunggu Fase 5/deploy).

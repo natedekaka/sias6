@@ -14,6 +14,7 @@
         @auth
             <div class="topbar-user">
                 <a class="btn btn-ghost" href="{{ route('attendance.index') }}">Absensi</a>
+                <a class="btn btn-ghost" href="{{ route('reports.school') }}">Laporan</a>
                 <span class="badge">{{ auth()->user()->roleLabel() }}</span>
                 <span class="user-name">{{ auth()->user()->name }}</span>
                 <form method="POST" action="{{ route('logout') }}">
@@ -38,6 +39,7 @@
                 <nav class="subnav" aria-label="Menu master data">
                     <a href="{{ route('admin.dashboard') }}" @class(['active' => request()->routeIs('admin.dashboard')])>Dashboard</a>
                     <a href="{{ route('attendance.index') }}" @class(['active' => request()->routeIs('attendance.*')])>Absensi</a>
+                    <a href="{{ route('reports.school') }}" @class(['active' => request()->routeIs('reports.*')])>Laporan</a>
                     <a href="{{ route('admin.academic-years.index') }}" @class(['active' => request()->routeIs('admin.academic-years.*')])>Tahun Ajaran</a>
                     <a href="{{ route('admin.semesters.index') }}" @class(['active' => request()->routeIs('admin.semesters.*')])>Semester</a>
                     <a href="{{ route('admin.rombels.index') }}" @class(['active' => request()->routeIs('admin.rombels.*')])>Rombel</a>

@@ -1,58 +1,78 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIAS6 — Sistem Informasi Absensi Siswa
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi absensi harian untuk SMA Negeri 6 Cimahi. Laravel 13 + Blade +
+SQLite (lokal). UI dan pesan dalam Bahasa Indonesia.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Autentikasi manual dengan 4 peran: `admin`, `guru_piket`, `wali_kelas`,
+  `kepala_sekolah`.
+- Master data: tahun ajaran, semester, rombel, siswa, akun guru, pemetaan
+  wali kelas & guru piket.
+- Import siswa dari Excel (`.xlsx`, template `NISN, Nama, Kelas, Jenis
+  Kelamin`) dengan laporan baris gagal.
+- Absensi harian per rombel: Hadir, Terlambat, Sakit, Izin, Alpa + catatan.
+  Satu baris per siswa per tanggal; koreksi status dicatat di tabel audit.
+- Aturan waktu: guru piket mengisi hari ini sebelum 09.00 atau maksimal 7 hari
+  ke belakang; admin bebas; Sabtu/Minggu/hari libur tidak dihitung.
+- Rekap harian, rekap bulanan per siswa, rekap seluruh sekolah (filter bulan,
+  rombel, status), export Excel, dan cetak PDF.
+- Dashboard: kehadiran hari ini, kelas belum diabsen, siswa Alpa terbanyak.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Menjalankan di laptop
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pengembangan memakai skill `~/Work/skill-agent-laravel` (PHP 8.4 + Composer
+lewat Podman, tanpa PHP native).
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cd ~/Work/skill-agent-laravel
+./bin/serve.sh sias6            # http://127.0.0.1:9341
+./bin/status.sh
+./bin/test.sh sias6
+./bin/stop.sh sias6
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Import/export Excel butuh ekstensi `zip` + `gd`; sekali saja jalankan
+`./bin/build-php-image.sh` agar image lokal `laravel-webapp-php:8.4` dipakai.
 
-## Contributing
+## Akun contoh (lokal)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+| Peran | Email | Password |
+|---|---|---|
+| Administrator | `admin@sias6.local` | `Admin#12345` |
+| Guru Piket | `piket@sias6.local` | `password` |
+| Wali Kelas | `wali@sias6.local` | `password` |
+| Kepala Sekolah | `kepala@sias6.local` | `password` |
 
-## Code of Conduct
+Password hanya untuk data contoh lokal; wajib diganti sebelum deploy.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Perintah Artisan
 
-## Security Vulnerabilities
+```bash
+./bin/artisan.sh sias6 migrate --force
+./bin/artisan.sh sias6 migrate:fresh --seed   # lokal saja, menghapus data
+./bin/artisan.sh sias6 db:seed
+./bin/artisan.sh sias6 route:list
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Backup SQLite
 
-## License
+```bash
+mkdir -p ~/Work/sias6/backups
+cp ~/Work/sias6/database/database.sqlite \
+   ~/Work/sias6/backups/sias6-$(date +%Y%m%d-%H%M).sqlite
+gzip -f ~/Work/sias6/backups/sias6-*.sqlite
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Folder `backups/` dan file `*.sqlite` tidak masuk git.
+
+## Dokumen
+
+- `docs/KONTRAK.md` — kontrak kebutuhan, aturan, dan DONE WHEN.
+- `docs/STATUS.md` — fase aktif dan langkah berikutnya (maks 40 baris).
+- `AGENTS.md` — aturan kerja agent.
+
+## Deploy
+
+Belum dilakukan. Deploy ke server `debian6` (MySQL 8, podman rootless) hanya
+setelah Fase 4 selesai dan diminta (Fase 5).

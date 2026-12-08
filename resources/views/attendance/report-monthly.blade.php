@@ -10,6 +10,7 @@
         </div>
         <div class="table-actions">
             <a class="btn btn-ghost" href="{{ route('attendance.report.daily', $rombel) }}">Rekap Harian</a>
+            <a class="btn btn-secondary" href="{{ route('reports.school.pdf', ['month' => $month->format('Y-m'), 'rombel' => $rombel->id]) }}">Cetak PDF</a>
             <a class="btn btn-ghost" href="{{ route('attendance.report.monthly', ['rombel' => $rombel, 'month' => $previousMonth]) }}">&larr; Sebelumnya</a>
             <a class="btn btn-ghost" href="{{ route('attendance.report.monthly', ['rombel' => $rombel, 'month' => $nextMonth]) }}">Berikutnya &rarr;</a>
         </div>
