@@ -60,6 +60,17 @@ class ThemeTest extends TestCase
             ->assertSee('Absensi harian per rombel');
     }
 
+    public function test_logo_login_berukuran_presisi(): void
+    {
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $this->assertStringContainsString('width: 96px;', $css);
+        $this->assertStringContainsString('height: 96px;', $css);
+        $this->assertStringContainsString('width: 80px;', $css);
+        $this->assertStringContainsString('height: 80px;', $css);
+        $this->assertStringContainsString('object-fit: contain;', $css);
+    }
+
     public function test_navigasi_admin_memuat_ikon_dan_merek(): void
     {
         $user = User::factory()->admin()->create();

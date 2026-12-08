@@ -242,18 +242,22 @@ p {
 }
 
 .auth-logo {
-    display: inline-flex;
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    box-sizing: border-box;
     align-self: flex-start;
-    padding: 0.6rem 0.8rem;
+    padding: 8px;
     margin-bottom: 0.4rem;
-    border-radius: 14px;
+    border-radius: 16px;
     background: #fff;
 }
 
 .auth-logo img {
-    height: 44px;
-    width: auto;
-    max-width: 200px;
+    display: block;
+    width: 80px;
+    height: 80px;
     object-fit: contain;
 }
 
