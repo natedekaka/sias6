@@ -1,7 +1,13 @@
 <?php
 
+use App\Http\Controllers\AcademicYearController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GuruController;
+use App\Http\Controllers\RombelController;
+use App\Http\Controllers\SemesterController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\StudentImportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -36,3 +42,22 @@ Route::get('/wali', [DashboardController::class, 'wali'])
 Route::get('/kepala', [DashboardController::class, 'kepala'])
     ->middleware(['auth', 'role:kepala_sekolah'])
     ->name('kepala.dashboard');
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('students/import', [StudentImportController::class, 'create'])->name('students.import.create');
+    Route::post('students/import', [StudentImportController::class, 'store'])->name('students.import.store');
+    Route::get('students/import/template', [StudentImportController::class, 'template'])->name('students.import.template');
+    Route::post('students/{student}/toggle', [StudentController::class, 'toggleStatus'])->name('students.toggle');
+    Route::resource('students', StudentController::class)->except(['show', 'destroy']);
+
+    Route::post('gurus/{guru}/toggle', [GuruController::class, 'toggleStatus'])->name('gurus.toggle');
+    Route::resource('gurus', GuruController::class)->except(['show', 'destroy']);
+
+    Route::post('academic-years/{academic_year}/activate', [AcademicYearController::class, 'activate'])->name('academic-years.activate');
+    Route::resource('academic-years', AcademicYearController::class)->except(['show']);
+
+    Route::post('semesters/{semester}/activate', [SemesterController::class, 'activate'])->name('semesters.activate');
+    Route::resource('semesters', SemesterController::class)->except(['show']);
+
+    Route::resource('rombels', RombelController::class);
+});

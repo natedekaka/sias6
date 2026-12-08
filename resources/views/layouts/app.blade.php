@@ -28,6 +28,24 @@
             <div class="alert alert-success">{{ session('status') }}</div>
         @endif
 
+        @if (session('error'))
+            <div class="alert alert-error">{{ session('error') }}</div>
+        @endif
+
+        @auth
+            @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN)
+                <nav class="subnav" aria-label="Menu master data">
+                    <a href="{{ route('admin.dashboard') }}" @class(['active' => request()->routeIs('admin.dashboard')])>Dashboard</a>
+                    <a href="{{ route('admin.academic-years.index') }}" @class(['active' => request()->routeIs('admin.academic-years.*')])>Tahun Ajaran</a>
+                    <a href="{{ route('admin.semesters.index') }}" @class(['active' => request()->routeIs('admin.semesters.*')])>Semester</a>
+                    <a href="{{ route('admin.rombels.index') }}" @class(['active' => request()->routeIs('admin.rombels.*')])>Rombel</a>
+                    <a href="{{ route('admin.students.index') }}" @class(['active' => request()->routeIs('admin.students.index', 'admin.students.create', 'admin.students.edit')])>Siswa</a>
+                    <a href="{{ route('admin.students.import.create') }}" @class(['active' => request()->routeIs('admin.students.import.*')])>Import Siswa</a>
+                    <a href="{{ route('admin.gurus.index') }}" @class(['active' => request()->routeIs('admin.gurus.*')])>Guru</a>
+                </nav>
+            @endif
+        @endauth
+
         @yield('content')
     </main>
 </body>

@@ -2,16 +2,26 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AcademicYear;
+use App\Models\Rombel;
+use App\Models\Student;
+use App\Models\User;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
     public function admin(): View
     {
-        return $this->render(
-            'Dashboard Administrator',
-            'Kelola tahun ajaran, rombel, siswa, guru, dan pemetaan petugas.',
-        );
+        return view('dashboard', [
+            'title' => 'Dashboard Administrator',
+            'description' => 'Kelola tahun ajaran, rombel, siswa, guru, dan pemetaan petugas.',
+            'stats' => [
+                'Siswa aktif' => Student::where('is_active', true)->count(),
+                'Rombel' => Rombel::count(),
+                'Guru' => User::whereIn('role', [User::ROLE_WALI_KELAS, User::ROLE_GURU_PIKET])->count(),
+                'Tahun ajaran aktif' => AcademicYear::where('is_active', true)->value('name') ?? '—',
+            ],
+        ]);
     }
 
     public function piket(): View
