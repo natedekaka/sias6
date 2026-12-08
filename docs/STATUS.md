@@ -14,10 +14,10 @@ Selesai:
   bulanan, tombol semua hadir
 - Fase 4: rekap sekolah (filter bulan/rombel/status + rincian), export Excel,
   cetak PDF (dompdf), dashboard ringkas, UAT per peran + IDOR, backup SQLite
-- Pasca-Fase 4: pemilih tema (Terang/Gelap/Hijau/Sepia, ikuti sistem) dengan
-  token CSS; kontras WCAG AA; 6 NISN sementara (TMP-*) menunggu koreksi
+- Pasca-Fase 4: tema Terang/Gelap/Hijau/Sepia (ikuti sistem), token CSS, AA
 - Data siswa TA 2026/2027: 1.491 siswa aktif di 34 rombel (X-1..X-11,
-  XI-1..XI-12, XII-1..XII-11) via `students:import-roster`; 10 demo nonaktif
+  XI-1..XI-12, XII-1..XII-11) via `students:import-roster`; 10 siswa demo
+  dihapus; 6 NISN sementara (TMP-*) menunggu koreksi
 Berikutnya: Fase 5 — deploy ke server debian6 (MySQL 8), hanya bila diminta
 Prompt fase: ~/Work/skill-agent-laravel/prompts/sias6/fase-5-deploy.md
 Keputusan penting:
@@ -32,8 +32,8 @@ Keputusan penting:
 - Tema di `localStorage` (`sias6-theme`), default ikuti `prefers-color-scheme`;
   tanpa migration; PDF tetap bergaya terang
 Tes terakhir: 63 lulus (307 assertion), Pint bersih, laravel.log kosong
-Backup: backups/sias6-*-pre-fase4.sqlite.gz, pasca-fresh-seed, dan
-backups/sias6-*-pre-import-2627.sqlite.gz (sebelum import roster)
+Backup: backups/sias6-*-pre-fase4.sqlite.gz, pasca-fresh-seed,
+pre-import-2627, dan pre-hapus-demo (sebelum hapus siswa dummy)
 Blocker: —
 
 Aturan: maksimal 40 baris. Timpa isinya setiap akhir fase, jangan menambah
