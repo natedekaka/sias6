@@ -32,7 +32,7 @@ Keputusan penting: satu role per user; data historis tidak dihapus (nonaktif)
 - Tema di `localStorage` (`sias6-theme`), default ikuti `prefers-color-scheme`;
   tanpa migration; PDF tetap bergaya terang
 - Server: profil lite (php artisan serve + podman MySQL), composer --no-dev
-Tes terakhir: lokal 79 lulus (370 assertion), Pint bersih, laravel.log kosong
+Tes terakhir: lokal & server 79 lulus (370 assertion), Pint bersih
 Backup: lokal backups/sias6-*-pre-*.sqlite.gz; server ~/backups/sias6-*.sql.gz
 Blocker: —
 
