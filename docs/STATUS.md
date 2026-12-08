@@ -21,8 +21,7 @@ Selesai:
 Berikutnya: operasional — ganti password admin server, buat akun
 piket/wali/kepala sungguhan, koreksi 6 NISN TMP-*, backup MySQL berkala
 Prompt fase: ~/Work/skill-agent-laravel/prompts/sias6/fase-5-deploy.md
-Keputusan penting:
-- Satu role per user; data historis tidak dihapus (status aktif/nonaktif)
+Keputusan penting: satu role per user; data historis tidak dihapus (nonaktif)
 - Satu siswa hanya satu rombel per tahun ajaran; pindah = lepas rombel lama
 - Excel pakai openspout; PDF pakai barryvdh/laravel-dompdf
 - Absensi: guru_piket hanya rombel yang dipetakan, bebas jam untuk hari ini
