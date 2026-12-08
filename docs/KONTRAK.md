@@ -66,9 +66,10 @@ Ukuran keberhasilan:
   policy). Tiru pola yang relevan, jangan salin domainnya.
 - **Lokasi target lokal:** `~/Work/sias6` (dibuat & diuji di laptop).
   Deploy ke `/home/exam/sias6` hanya setelah stabil.
-- **Konteks tambahan:** jam sekolah 07.00–15.00; absensi dianggap final setelah
-  pukul 09.00 (setelah itu hanya admin yang boleh mengubah); hari Sabtu/Minggu
-  dan hari libur tidak dihitung; format tanggal UI `dd/mm/yyyy`.
+- **Konteks tambahan:** jam sekolah 07.00–15.00; guru piket boleh mengisi atau
+  mengoreksi absensi kapan saja untuk hari ini dan maksimal 7 hari ke belakang
+  (koreksi tercatat di audit; tanggal lebih lama hanya admin); hari
+  Sabtu/Minggu dan hari libur tidak dihitung; format tanggal UI `dd/mm/yyyy`.
 
 ## 4. CONSTRAINTS
 

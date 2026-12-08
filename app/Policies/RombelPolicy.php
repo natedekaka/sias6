@@ -35,8 +35,8 @@ class RombelPolicy
 
     /**
      * Guru piket hanya boleh mengisi rombel yang dipetakan, untuk hari ini
-     * sampai 7 hari ke belakang, pada hari sekolah, dan hari ini sebelum 09.00.
-     * Admin bebas dari batas waktu.
+     * sampai 7 hari ke belakang, pada hari sekolah. Jam pengisian bebas;
+     * koreksi tetap tercatat di audit. Admin bebas dari batas 7 hari.
      */
     public function record(User $user, Rombel $rombel, CarbonInterface|string $date): bool
     {
@@ -61,10 +61,6 @@ class RombelPolicy
         $today = now()->startOfDay();
 
         if ($day->gt($today) || $day->lt($today->copy()->subDays(7))) {
-            return false;
-        }
-
-        if ($day->isToday() && now()->gte($today->copy()->setTime(9, 0))) {
             return false;
         }
 

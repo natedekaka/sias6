@@ -13,8 +13,9 @@ SQLite (lokal). UI dan pesan dalam Bahasa Indonesia.
   Kelamin`) dengan laporan baris gagal.
 - Absensi harian per rombel: Hadir, Terlambat, Sakit, Izin, Alpa + catatan.
   Satu baris per siswa per tanggal; koreksi status dicatat di tabel audit.
-- Aturan waktu: guru piket mengisi hari ini sebelum 09.00 atau maksimal 7 hari
-  ke belakang; admin bebas; Sabtu/Minggu/hari libur tidak dihitung.
+- Aturan waktu: guru piket boleh mengisi kapan saja untuk hari ini dan
+  maksimal 7 hari ke belakang; admin bebas; Sabtu/Minggu/hari libur tidak
+  dihitung; koreksi tercatat di audit.
 - Rekap harian, rekap bulanan per siswa, rekap seluruh sekolah (filter bulan,
   rombel, status), export Excel, dan cetak PDF.
 - Dashboard: kehadiran hari ini, kelas belum diabsen, siswa Alpa terbanyak.

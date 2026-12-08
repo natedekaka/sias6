@@ -60,7 +60,8 @@
     </div>
 
     <p class="hint-inline" style="margin-top: 0.75rem;">
-        Guru piket dapat mengisi hari ini sebelum pukul 09.00 dan maksimal 7 hari ke belakang.
-        Setelah pukul 09.00 hanya administrator yang dapat mengubah absensi hari ini.
+        Guru piket dapat mengisi atau mengoreksi absensi kapan saja untuk hari ini
+        dan maksimal 7 hari ke belakang. Tanggal masa depan, akhir pekan, dan hari
+        libur tidak dapat diisi. Setiap koreksi tercatat di audit.
     </p>
 @endsection

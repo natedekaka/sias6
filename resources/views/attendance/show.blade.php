@@ -41,8 +41,9 @@
 
     @if ($isSchoolDay && ! $canRecord)
         <div class="alert alert-error">
-            Anda tidak dapat mengubah absensi ini. Guru piket hanya boleh mengisi hari ini sebelum 09.00
-            atau maksimal 7 hari ke belakang; wali kelas dan kepala sekolah hanya dapat membaca.
+            Anda tidak dapat mengubah absensi ini. Guru piket hanya boleh mengisi rombel
+            yang dipetakan, hari ini atau maksimal 7 hari ke belakang; wali kelas dan
+            kepala sekolah hanya dapat membaca.
         </div>
     @endif
 

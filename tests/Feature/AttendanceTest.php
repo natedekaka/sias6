@@ -93,19 +93,12 @@ class AttendanceTest extends TestCase
         $this->assertDatabaseCount('attendances', 0);
     }
 
-    public function test_setelah_pukul_sembilan_hanya_admin_yang_dapat_mengubah(): void
+    public function test_guru_piket_dapat_mengisi_kapan_saja_pada_hari_sekolah(): void
     {
-        $this->travelTo(Carbon::parse('2026-12-08 09:01:00'));
+        $this->travelTo(Carbon::parse('2026-12-08 13:30:00'));
         $s = $this->attendanceScenario();
 
         $this->actingAs($s['piket'])
-            ->post(route('attendance.store', $s['rombel']), [
-                'date' => '2026-12-08',
-                'statuses' => $this->statusesFor($s['students']->all()),
-            ])
-            ->assertForbidden();
-
-        $this->actingAs($s['admin'])
             ->post(route('attendance.store', $s['rombel']), [
                 'date' => '2026-12-08',
                 'statuses' => $this->statusesFor($s['students']->all()),

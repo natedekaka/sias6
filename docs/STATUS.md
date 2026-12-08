@@ -10,8 +10,8 @@ Selesai:
   pemetaan wali kelas & guru piket, import Excel siswa (openspout),
   laporan baris gagal, template, seeder contoh
 - Fase 3: absensi harian (5 status + catatan, unique siswa+tanggal),
-  audit perubahan status, hari libur, policy per peran, batas 7 hari &
-  09.00, rekap harian + bulanan, tombol semua hadir
+  audit perubahan status, hari libur, policy per peran, batas 7 hari,
+  rekap harian + bulanan, tombol semua hadir
 - Fase 4: rekap sekolah (filter bulan/rombel/status + rincian), export Excel
   (openspout), cetak PDF (dompdf), dashboard ringkas (kehadiran hari ini,
   kelas belum diabsen, Alpa terbanyak), UAT per peran + IDOR, backup SQLite
@@ -22,10 +22,13 @@ Keputusan penting:
 - Satu siswa hanya satu rombel per tahun ajaran; pindah = lepas rombel lama
 - Excel pakai openspout; PDF pakai barryvdh/laravel-dompdf; image PHP lokal
   `laravel-webapp-php:8.4` menyediakan zip+gd (jalankan build sekali)
-- Absensi: guru_piket hanya rombel yang dipetakan, hari ini sebelum 09.00
-  atau maks 7 hari ke belakang; admin bebas; wali kepala hanya baca
+- Absensi: guru_piket hanya rombel yang dipetakan, boleh mengisi kapan saja
+  untuk hari ini dan maks 7 hari ke belakang; admin bebas; wali kepala hanya
+  baca; koreksi dicatat di audit
+- Jam pengisian tidak lagi dibatasi 09.00 (keputusan pemilik aplikasi); batas
+  tanggal 7 hari, masa depan, akhir pekan, dan hari libur tetap berlaku
 - Zona waktu aplikasi `Asia/Jakarta`; rekap memakai agregasi + pagination
-Tes terakhir: 56 lulus (276 assertion), Pint bersih, laravel.log kosong
+Tes terakhir: 56 lulus (277 assertion), Pint bersih, laravel.log kosong
 Backup: backups/sias6-*-pre-fase4.sqlite.gz dan backup pasca-fresh-seed
 Blocker: —
 
