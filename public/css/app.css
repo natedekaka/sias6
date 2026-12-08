@@ -1,16 +1,137 @@
 :root {
     --bg: #f4f6fb;
     --surface: #ffffff;
+    --surface-alt: #f8fafc;
     --text: #1f2937;
-    --muted: #6b7280;
+    --muted: #667085;
     --border: #e5e7eb;
     --primary: #1d4ed8;
     --primary-dark: #1e40af;
+    --on-primary: #ffffff;
+    --input-bg: #ffffff;
+    --table-head-bg: #f8fafc;
+    --row-hover-bg: #f8fafc;
+    --badge-bg: #e0e7ff;
+    --badge-text: #3730a3;
+    --tag-bg: #f1f5f9;
+    --tag-text: #475569;
+    --focus-ring: #bfdbfe;
+    --hover-border: #cbd5e1;
+    --toggle-hover: #eef2ff;
     --success-bg: #ecfdf5;
     --success-text: #047857;
     --error-bg: #fef2f2;
     --error-text: #b91c1c;
+    --error-border: #fecaca;
+    --status-terlambat-bg: #fef3c7;
+    --status-terlambat-text: #b45309;
+    --status-sakit-bg: #e0f2fe;
+    --status-sakit-text: #0369a1;
+    --status-izin-bg: #ede9fe;
+    --status-izin-text: #6d28d9;
+    --status-hadir-border: #10b981;
+    --status-terlambat-border: #f59e0b;
+    --status-sakit-border: #0ea5e9;
+    --status-izin-border: #8b5cf6;
+    --status-alpa-border: #ef4444;
     --radius: 12px;
+    color-scheme: light;
+}
+
+/* --- Tema --- */
+[data-theme="gelap"] {
+    --bg: #0b1220;
+    --surface: #111a2b;
+    --surface-alt: #162134;
+    --text: #e5eaf3;
+    --muted: #94a3b8;
+    --border: #263349;
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --on-primary: #08111f;
+    --input-bg: #0d1626;
+    --table-head-bg: #162134;
+    --row-hover-bg: #182338;
+    --badge-bg: #1e3a5f;
+    --badge-text: #bfdbfe;
+    --tag-bg: #1e293b;
+    --tag-text: #cbd5e1;
+    --focus-ring: #1d4ed8;
+    --hover-border: #3b4d68;
+    --toggle-hover: #1e3a5f;
+    --success-bg: #052e21;
+    --success-text: #6ee7b7;
+    --error-bg: #3a1113;
+    --error-text: #fca5a5;
+    --error-border: #7f1d1d;
+    --status-terlambat-bg: #3a2a08;
+    --status-terlambat-text: #fcd34d;
+    --status-sakit-bg: #082f49;
+    --status-sakit-text: #7dd3fc;
+    --status-izin-bg: #2e1065;
+    --status-izin-text: #c4b5fd;
+    --status-hadir-border: #34d399;
+    --status-terlambat-border: #fbbf24;
+    --status-sakit-border: #38bdf8;
+    --status-izin-border: #a78bfa;
+    --status-alpa-border: #f87171;
+    color-scheme: dark;
+}
+
+[data-theme="hijau"] {
+    --bg: #f0f7f2;
+    --surface: #ffffff;
+    --surface-alt: #f3faf5;
+    --text: #1b2a22;
+    --muted: #5b7065;
+    --border: #d7e6db;
+    --primary: #047857;
+    --primary-dark: #065f46;
+    --on-primary: #ffffff;
+    --input-bg: #ffffff;
+    --table-head-bg: #f3faf5;
+    --row-hover-bg: #f3faf5;
+    --badge-bg: #d1fae5;
+    --badge-text: #065f46;
+    --tag-bg: #e6f4ea;
+    --tag-text: #3f5a4b;
+    --focus-ring: #a7f3d0;
+    --hover-border: #b7d3c0;
+    --toggle-hover: #e3f5e9;
+    --success-bg: #ecfdf5;
+    --success-text: #047857;
+    --error-bg: #fef2f2;
+    --error-text: #b91c1c;
+    --error-border: #fecaca;
+    color-scheme: light;
+}
+
+[data-theme="sepia"] {
+    --bg: #f5efe2;
+    --surface: #fffaf0;
+    --surface-alt: #f3ead7;
+    --text: #3b3226;
+    --muted: #6f6049;
+    --border: #e0d3b8;
+    --primary: #92400e;
+    --primary-dark: #78350f;
+    --on-primary: #ffffff;
+    --input-bg: #fffaf0;
+    --table-head-bg: #f3ead7;
+    --row-hover-bg: #f5eeda;
+    --badge-bg: #fde68a;
+    --badge-text: #78350f;
+    --tag-bg: #efe4cd;
+    --tag-text: #6b5a41;
+    --focus-ring: #f5d9a8;
+    --hover-border: #c9b48c;
+    --toggle-hover: #f3e5c9;
+    --success-bg: #edf7e6;
+    --success-text: #3f6212;
+    --error-bg: #fbeaea;
+    --error-text: #991b1b;
+    --error-border: #efc4c4;
+    color-scheme: light;
 }
 
 * {
@@ -97,8 +218,8 @@ p {
     display: inline-block;
     padding: 0.2rem 0.55rem;
     border-radius: 999px;
-    background: #e0e7ff;
-    color: #3730a3;
+    background: var(--badge-bg);
+    color: var(--badge-text);
     font-size: 0.75rem;
     font-weight: 600;
     white-space: nowrap;
@@ -137,11 +258,11 @@ input[type="text"] {
     border: 1px solid var(--border);
     border-radius: 8px;
     font: inherit;
-    background: #fff;
+    background: var(--input-bg);
 }
 
 input:focus {
-    outline: 2px solid #bfdbfe;
+    outline: 2px solid var(--focus-ring);
     border-color: var(--primary);
 }
 
@@ -172,7 +293,7 @@ input:focus {
     width: 100%;
     margin-top: 1rem;
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
 }
 
 .btn-primary:hover {
@@ -189,7 +310,7 @@ input:focus {
 
 .btn-ghost:hover {
     color: var(--text);
-    border-color: #cbd5e1;
+    border-color: var(--hover-border);
 }
 
 .alert {
@@ -251,13 +372,13 @@ input:focus {
 
 .subnav a:hover {
     color: var(--text);
-    border-color: #cbd5e1;
+    border-color: var(--hover-border);
 }
 
 .subnav a.active {
     background: var(--primary);
     border-color: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
 }
 
 /* --- Tabel --- */
@@ -283,7 +404,7 @@ td {
 }
 
 th {
-    background: #f8fafc;
+    background: var(--table-head-bg);
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.03em;
@@ -296,7 +417,7 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover {
-    background: #f8fafc;
+    background: var(--row-hover-bg);
 }
 
 .table-actions {
@@ -334,7 +455,7 @@ input[type="file"] {
     border: 1px solid var(--border);
     border-radius: 8px;
     font: inherit;
-    background: #fff;
+    background: var(--input-bg);
 }
 
 select:focus,
@@ -342,7 +463,7 @@ input[type="date"]:focus,
 input[type="month"]:focus,
 input[type="number"]:focus,
 input[type="file"]:focus {
-    outline: 2px solid #bfdbfe;
+    outline: 2px solid var(--focus-ring);
     border-color: var(--primary);
 }
 
@@ -364,14 +485,14 @@ input[type="file"]:focus {
 }
 
 .btn-secondary {
-    background: #e0e7ff;
-    color: #3730a3;
+    background: var(--badge-bg);
+    color: var(--badge-text);
 }
 
 .btn-danger {
     background: var(--error-bg);
     color: var(--error-text);
-    border: 1px solid #fecaca;
+    border: 1px solid var(--error-border);
 }
 
 .btn-sm {
@@ -439,8 +560,8 @@ input[type="file"]:focus {
     border-radius: 999px;
     font-size: 0.72rem;
     font-weight: 600;
-    background: #f1f5f9;
-    color: #475569;
+    background: var(--tag-bg);
+    color: var(--tag-text);
 }
 
 .tag-aktif {
@@ -527,7 +648,7 @@ input[type="file"]:focus {
     padding: 0.3rem 0.55rem;
     border: 1px solid var(--border);
     border-radius: 8px;
-    background: #fff;
+    background: var(--input-bg);
     font-size: 0.78rem;
     color: var(--muted);
     white-space: nowrap;
@@ -536,12 +657,12 @@ input[type="file"]:focus {
 .status-pill input:checked + span {
     background: var(--primary);
     border-color: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     font-weight: 600;
 }
 
 .status-pill input:focus-visible + span {
-    outline: 2px solid #bfdbfe;
+    outline: 2px solid var(--focus-ring);
 }
 
 .note-input {
@@ -568,18 +689,18 @@ input[type="file"]:focus {
 }
 
 .status-terlambat {
-    background: #fef3c7;
-    color: #b45309;
+    background: var(--status-terlambat-bg);
+    color: var(--status-terlambat-text);
 }
 
 .status-sakit {
-    background: #e0f2fe;
-    color: #0369a1;
+    background: var(--status-sakit-bg);
+    color: var(--status-sakit-text);
 }
 
 .status-izin {
-    background: #ede9fe;
-    color: #6d28d9;
+    background: var(--status-izin-bg);
+    color: var(--status-izin-text);
 }
 
 .status-alpa {
@@ -599,28 +720,28 @@ input[type="file"]:focus {
 }
 
 .status-border-hadir {
-    border-left-color: #10b981;
+    border-left-color: var(--status-hadir-border);
 }
 
 .status-border-terlambat {
-    border-left-color: #f59e0b;
+    border-left-color: var(--status-terlambat-border);
 }
 
 .status-border-sakit {
-    border-left-color: #0ea5e9;
+    border-left-color: var(--status-sakit-border);
 }
 
 .status-border-izin {
-    border-left-color: #8b5cf6;
+    border-left-color: var(--status-izin-border);
 }
 
 .status-border-alpa {
-    border-left-color: #ef4444;
+    border-left-color: var(--status-alpa-border);
 }
 
 /* --- Laporan --- */
 .table-wrap tfoot th {
-    background: var(--surface-alt, #f8fafc);
+    background: var(--surface-alt);
     border-top: 2px solid var(--border);
     font-size: 0.8rem;
 }
@@ -657,9 +778,106 @@ input[type="file"]:focus {
 }
 
 .password-toggle:hover {
-    background: #eef2ff;
+    background: var(--toggle-hover);
 }
 
 .password-toggle:focus-visible {
-    outline: 2px solid #bfdbfe;
+    outline: 2px solid var(--focus-ring);
+}
+
+/* --- Pemilih tema --- */
+.theme-menu {
+    position: relative;
+}
+
+.theme-menu summary {
+    list-style: none;
+}
+
+.theme-menu summary::-webkit-details-marker {
+    display: none;
+}
+
+.theme-menu[open] summary {
+    color: var(--text);
+    border-color: var(--hover-border);
+}
+
+.theme-menu-list {
+    position: absolute;
+    top: calc(100% + 0.4rem);
+    right: 0;
+    z-index: 30;
+    display: grid;
+    gap: 0.1rem;
+    min-width: 11rem;
+    padding: 0.35rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+}
+
+.theme-choice {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.45rem 0.55rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+}
+
+.theme-choice:hover {
+    background: var(--surface-alt);
+}
+
+.theme-choice:focus-visible {
+    outline: 2px solid var(--focus-ring);
+}
+
+.theme-choice[aria-pressed="true"] {
+    background: var(--surface-alt);
+    font-weight: 600;
+}
+
+.theme-choice[aria-pressed="true"]::after {
+    content: "✓";
+    margin-left: auto;
+    color: var(--primary);
+}
+
+.theme-dot {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+}
+
+/* Warna pratinjau tema (sengaja tetap, tidak ikut tema aktif). */
+.theme-dot-system {
+    background: linear-gradient(135deg, #f4f6fb 0 50%, #0b1220 50% 100%);
+}
+
+.theme-dot-terang {
+    background: #f4f6fb;
+}
+
+.theme-dot-gelap {
+    background: #0b1220;
+}
+
+.theme-dot-hijau {
+    background: #047857;
+}
+
+.theme-dot-sepia {
+    background: #b45309;
 }

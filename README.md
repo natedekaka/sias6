@@ -19,6 +19,8 @@ SQLite (lokal). UI dan pesan dalam Bahasa Indonesia.
 - Rekap harian, rekap bulanan per siswa, rekap seluruh sekolah (filter bulan,
   rombel, status), export Excel, dan cetak PDF.
 - Dashboard: kehadiran hari ini, kelas belum diabsen, siswa Alpa terbanyak.
+- Tema tampilan: Terang, Gelap, Hijau, Sepia; opsi ikuti sistem; pilihan
+  disimpan di perangkat (localStorage), tersedia di halaman login dan topbar.
 
 ## Menjalankan di laptop
 

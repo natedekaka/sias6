@@ -195,6 +195,10 @@ Keputusan teknis yang menyimpang dari daftar awal, dengan alasan:
   rincian baris berstatus tersebut (dipaginasi) serta lembar kedua di Excel.
 - **Backup lokal** berupa salinan `database/database.sqlite` yang di-gzip ke
   `backups/` (bukan `bin/backup-db.sh` yang khusus MySQL server).
+- **Tema tampilan** memakai atribut `data-theme` pada `<html>` + variabel CSS
+  (Terang/Gelap/Hijau/Sepia), disimpan di `localStorage` (`sias6-theme`);
+  default mengikuti `prefers-color-scheme`. Script kecil di `<head>` mencegah
+  kedip tema, dan PDF/Excel tidak terpengaruh karena punya gaya sendiri.
 
 Status DONE WHEN (lokal, Fase 4):
 
