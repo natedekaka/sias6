@@ -3,9 +3,25 @@
 @section('title', 'Masuk')
 
 @section('content')
-    <div class="auth-card">
-        <h1>Masuk {{ $schoolProfile->app_name ?? 'SIAS6' }}</h1>
-        <p class="muted">Sistem Informasi Absensi Siswa — {{ $schoolProfile->school_name ?? 'SMA Negeri 6 Cimahi' }}</p>
+    <div class="auth-layout">
+        <aside class="auth-brand">
+            <span class="auth-brand-mark" aria-hidden="true">@include('partials.icon', ['name' => 'check'])</span>
+            <h1>{{ $schoolProfile->app_name ?? 'SIAS6' }}</h1>
+            <p class="muted"><strong>{{ $schoolProfile->school_name ?? 'SMA Negeri 6 Cimahi' }}</strong></p>
+            <p class="muted">Sistem Informasi Absensi Siswa</p>
+            @if (! empty($schoolProfile->address))
+                <p class="muted">{{ $schoolProfile->address }}</p>
+            @endif
+            <ul class="auth-points">
+                <li>Absensi harian per rombel</li>
+                <li>Rekap, export Excel, dan cetak PDF</li>
+                <li>Empat tema tampilan</li>
+            </ul>
+        </aside>
+
+        <div class="auth-card">
+            <h2>Masuk</h2>
+            <p class="muted">Gunakan akun yang diberikan administrator sekolah.</p>
 
         @if ($errors->any())
             <div class="alert alert-error">{{ $errors->first() }}</div>
@@ -37,6 +53,7 @@
         </form>
 
         <p class="hint">Akun dikelola oleh administrator sekolah.</p>
+        </div>
     </div>
 @endsection
 

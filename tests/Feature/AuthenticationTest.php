@@ -14,7 +14,8 @@ class AuthenticationTest extends TestCase
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('Masuk SIAS6')
+            ->assertSee('SIAS6')
+            ->assertSee('Masuk')
             ->assertSee('data-password-toggle', false)
             ->assertSee('Lihat');
     }

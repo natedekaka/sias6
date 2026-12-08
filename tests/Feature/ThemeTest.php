@@ -41,4 +41,33 @@ class ThemeTest extends TestCase
         $this->assertStringContainsString('color-scheme: dark;', $css);
         $this->assertStringContainsString('--primary: #1d4ed8;', $css);
     }
+
+    public function test_css_memiliki_token_elevasi_modern(): void
+    {
+        $css = file_get_contents(public_path('css/app.css'));
+
+        $this->assertStringContainsString('--radius: 16px;', $css);
+        $this->assertStringContainsString('--shadow-sm:', $css);
+        $this->assertStringContainsString('--shadow-lg:', $css);
+        $this->assertStringContainsString('.auth-layout', $css);
+    }
+
+    public function test_login_memiliki_panel_identitas_sekolah(): void
+    {
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('auth-brand', false)
+            ->assertSee('Absensi harian per rombel');
+    }
+
+    public function test_navigasi_admin_memuat_ikon_dan_merek(): void
+    {
+        $user = User::factory()->admin()->create();
+
+        $this->actingAs($user)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('brand-mark', false)
+            ->assertSee('class="icon"', false);
+    }
 }

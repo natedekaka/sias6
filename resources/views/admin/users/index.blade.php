@@ -8,7 +8,7 @@
             <h1>Akun Pengguna</h1>
             <p class="muted">Kelola akun keempat peran: admin, guru piket, wali kelas, kepala sekolah. Penugasan rombel diatur di form ini.</p>
         </div>
-        <a class="btn btn-primary" href="{{ route('admin.users.create') }}">Tambah</a>
+        <a class="btn btn-primary" href="{{ route('admin.users.create') }}">@include('partials.icon', ['name' => 'plus']) Tambah</a>
     </div>
 
     <form class="filter-bar" method="GET" action="{{ route('admin.users.index') }}">
@@ -25,7 +25,7 @@
                 @endforeach
             </select>
         </div>
-        <button class="btn btn-secondary" type="submit">Terapkan</button>
+        <button class="btn btn-secondary" type="submit">@include('partials.icon', ['name' => 'search']) Terapkan</button>
     </form>
 
     <div class="table-wrap">

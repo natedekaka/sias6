@@ -59,7 +59,7 @@
             </div>
 
             <div class="form-actions">
-                <button class="btn btn-primary" type="submit">Simpan profil sekolah</button>
+                <button class="btn btn-primary" type="submit">@include('partials.icon', ['name' => 'check']) Simpan profil sekolah</button>
             </div>
         </form>
     </div>

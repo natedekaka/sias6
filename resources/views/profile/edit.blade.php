@@ -46,7 +46,7 @@
             @error('current_password') <p class="field-error">{{ $message }}</p> @enderror
 
             <div class="form-actions">
-                <button class="btn btn-primary" type="submit">Simpan profil</button>
+                <button class="btn btn-primary" type="submit">@include('partials.icon', ['name' => 'check']) Simpan profil</button>
             </div>
         </form>
     </div>

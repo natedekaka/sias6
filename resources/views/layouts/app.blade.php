@@ -26,18 +26,21 @@
 </head>
 <body>
     <header class="topbar">
-        <a class="brand" href="{{ route('home') }}">SIAS6</a>
+        <a class="brand" href="{{ route('home') }}">
+            <span class="brand-mark" aria-hidden="true">@include('partials.icon', ['name' => 'check'])</span>
+            SIAS6
+        </a>
 
         <div class="topbar-user">
             @auth
-                <a class="btn btn-ghost" href="{{ route('attendance.index') }}">Absensi</a>
-                <a class="btn btn-ghost" href="{{ route('reports.school') }}">Laporan</a>
+                <a class="btn btn-ghost" href="{{ route('attendance.index') }}">@include('partials.icon', ['name' => 'attendance']) Absensi</a>
+                <a class="btn btn-ghost" href="{{ route('reports.school') }}">@include('partials.icon', ['name' => 'chart']) Laporan</a>
                 <span class="badge">{{ auth()->user()->roleLabel() }}</span>
-                <a class="btn btn-ghost" href="{{ route('profile.edit') }}" title="Profil saya">{{ auth()->user()->name }}</a>
+                <a class="btn btn-ghost" href="{{ route('profile.edit') }}" title="Profil saya">@include('partials.icon', ['name' => 'user']) {{ auth()->user()->name }}</a>
             @endauth
 
             <details class="theme-menu">
-                <summary class="btn btn-ghost" title="Ganti tema tampilan">Tema</summary>
+                <summary class="btn btn-ghost" title="Ganti tema tampilan">@include('partials.icon', ['name' => 'sun']) Tema</summary>
                 <div class="theme-menu-list" role="group" aria-label="Pilih tema tampilan">
                     <button type="button" class="theme-choice" data-theme-choice="system" aria-pressed="false">
                         <span class="theme-dot theme-dot-system" aria-hidden="true"></span>
@@ -65,7 +68,7 @@
             @auth
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="btn btn-ghost" type="submit">Keluar</button>
+                    <button class="btn btn-ghost" type="submit">@include('partials.icon', ['name' => 'logout']) Keluar</button>
                 </form>
             @endauth
         </div>
@@ -83,18 +86,18 @@
         @auth
             @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN)
                 <nav class="subnav" aria-label="Menu master data">
-                    <a href="{{ route('admin.dashboard') }}" @class(['active' => request()->routeIs('admin.dashboard')])>Dashboard</a>
-                    <a href="{{ route('attendance.index') }}" @class(['active' => request()->routeIs('attendance.*')])>Absensi</a>
-                    <a href="{{ route('reports.school') }}" @class(['active' => request()->routeIs('reports.*')])>Laporan</a>
-                    <a href="{{ route('admin.academic-years.index') }}" @class(['active' => request()->routeIs('admin.academic-years.*')])>Tahun Ajaran</a>
-                    <a href="{{ route('admin.semesters.index') }}" @class(['active' => request()->routeIs('admin.semesters.*')])>Semester</a>
-                    <a href="{{ route('admin.rombels.index') }}" @class(['active' => request()->routeIs('admin.rombels.*')])>Rombel</a>
-                    <a href="{{ route('admin.students.index') }}" @class(['active' => request()->routeIs('admin.students.index', 'admin.students.create', 'admin.students.edit')])>Siswa</a>
-                    <a href="{{ route('admin.students.import.create') }}" @class(['active' => request()->routeIs('admin.students.import.*')])>Import Siswa</a>
-                    <a href="{{ route('admin.users.index') }}" @class(['active' => request()->routeIs('admin.users.*')])>Pengguna</a>
-                    <a href="{{ route('admin.gurus.index') }}" @class(['active' => request()->routeIs('admin.gurus.*')])>Guru</a>
-                    <a href="{{ route('admin.school-profile.edit') }}" @class(['active' => request()->routeIs('admin.school-profile.*')])>Profil Sekolah</a>
-                    <a href="{{ route('admin.holidays.index') }}" @class(['active' => request()->routeIs('admin.holidays.*')])>Hari Libur</a>
+                    <a href="{{ route('admin.dashboard') }}" @class(['active' => request()->routeIs('admin.dashboard')])>@include('partials.icon', ['name' => 'grid']) Dashboard</a>
+                    <a href="{{ route('attendance.index') }}" @class(['active' => request()->routeIs('attendance.*')])>@include('partials.icon', ['name' => 'attendance']) Absensi</a>
+                    <a href="{{ route('reports.school') }}" @class(['active' => request()->routeIs('reports.*')])>@include('partials.icon', ['name' => 'chart']) Laporan</a>
+                    <a href="{{ route('admin.academic-years.index') }}" @class(['active' => request()->routeIs('admin.academic-years.*')])>@include('partials.icon', ['name' => 'calendar']) Tahun Ajaran</a>
+                    <a href="{{ route('admin.semesters.index') }}" @class(['active' => request()->routeIs('admin.semesters.*')])>@include('partials.icon', ['name' => 'book']) Semester</a>
+                    <a href="{{ route('admin.rombels.index') }}" @class(['active' => request()->routeIs('admin.rombels.*')])>@include('partials.icon', ['name' => 'users']) Rombel</a>
+                    <a href="{{ route('admin.students.index') }}" @class(['active' => request()->routeIs('admin.students.index', 'admin.students.create', 'admin.students.edit')])>@include('partials.icon', ['name' => 'student']) Siswa</a>
+                    <a href="{{ route('admin.students.import.create') }}" @class(['active' => request()->routeIs('admin.students.import.*')])>@include('partials.icon', ['name' => 'upload']) Import Siswa</a>
+                    <a href="{{ route('admin.users.index') }}" @class(['active' => request()->routeIs('admin.users.*')])>@include('partials.icon', ['name' => 'user']) Pengguna</a>
+                    <a href="{{ route('admin.gurus.index') }}" @class(['active' => request()->routeIs('admin.gurus.*')])>@include('partials.icon', ['name' => 'briefcase']) Guru</a>
+                    <a href="{{ route('admin.school-profile.edit') }}" @class(['active' => request()->routeIs('admin.school-profile.*')])>@include('partials.icon', ['name' => 'building']) Profil Sekolah</a>
+                    <a href="{{ route('admin.holidays.index') }}" @class(['active' => request()->routeIs('admin.holidays.*')])>@include('partials.icon', ['name' => 'calendar-x']) Hari Libur</a>
                 </nav>
             @endif
         @endauth

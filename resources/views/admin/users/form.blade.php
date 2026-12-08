@@ -97,7 +97,7 @@
             </label>
 
             <div class="form-actions">
-                <button class="btn btn-primary" type="submit">Simpan</button>
+                <button class="btn btn-primary" type="submit">@include('partials.icon', ['name' => 'check']) Simpan</button>
                 <a class="btn btn-ghost" href="{{ route('admin.users.index') }}">Batal</a>
             </div>
         </form>
