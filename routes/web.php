@@ -7,11 +7,14 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuruController;
 use App\Http\Controllers\HolidayController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RombelController;
+use App\Http\Controllers\SchoolProfileController;
 use App\Http\Controllers\SchoolReportController;
 use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\StudentImportController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -48,6 +51,10 @@ Route::get('/kepala', [DashboardController::class, 'kepala'])
     ->name('kepala.dashboard');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
+
     Route::get('/absensi', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::get('/absensi/{rombel}', [AttendanceController::class, 'show'])->name('attendance.show');
     Route::post('/absensi/{rombel}', [AttendanceController::class, 'store'])->name('attendance.store');
@@ -77,4 +84,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('semesters', SemesterController::class)->except(['show']);
 
     Route::resource('rombels', RombelController::class);
+
+    Route::post('users/{user}/toggle', [UserController::class, 'toggleStatus'])->name('users.toggle');
+    Route::resource('users', UserController::class)->except(['show']);
+
+    Route::get('sekolah', [SchoolProfileController::class, 'edit'])->name('school-profile.edit');
+    Route::put('sekolah', [SchoolProfileController::class, 'update'])->name('school-profile.update');
 });

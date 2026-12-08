@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Attendance;
 use App\Models\Rombel;
+use App\Models\SchoolProfile;
 use App\Services\SchoolReportExportService;
 use App\Services\SchoolReportService;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -90,6 +91,7 @@ class SchoolReportController extends Controller
             'rows' => $rows,
             'totals' => $this->service->totals($rows),
             'details' => null,
+            'schoolProfile' => SchoolProfile::current(),
         ];
     }
 

@@ -22,7 +22,10 @@
 <body>
     <div class="head">
         <h1>Rekap Kehadiran Sekolah</h1>
-        <p class="sub">SMA Negeri 6 Cimahi &middot; {{ $month->translatedFormat('F Y') }}</p>
+        <p class="sub">{{ $schoolProfile->school_name ?? 'SMA Negeri 6 Cimahi' }} &middot; {{ $month->translatedFormat('F Y') }}</p>
+        @if (! empty($schoolProfile->principal_name))
+            <p class="sub">Kepala Sekolah: {{ $schoolProfile->principal_name }}@if (! empty($schoolProfile->principal_nip)) (NIP {{ $schoolProfile->principal_nip }}) @endif</p>
+        @endif
     </div>
 
     <p class="meta">
@@ -79,7 +82,7 @@
     </table>
 
     <p class="footer">
-        Dicetak {{ now()->translatedFormat('d F Y H:i') }} &middot; SIAS6 &middot;
+        Dicetak {{ now()->translatedFormat('d F Y H:i') }} &middot; {{ $schoolProfile->app_name ?? 'SIAS6' }} &middot;
         Persentase kehadiran = (Hadir + Terlambat) / baris tercatat.
     </p>
 </body>

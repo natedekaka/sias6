@@ -1,7 +1,7 @@
 # STATUS — sias6 (SIAS6)
 
-Diperbarui: 2026-12-08
-Fase aktif: 5 — selesai (deploy server debian6, live)
+Diperbarui: 2026-12-09
+Fase aktif: Pasca-Fase 5 — fitur P0 selesai di lokal; server belum diupdate
 Selesai:
 - Fase 0–1: scaffold lokal (Laravel 13, SQLite), auth manual, role 4 peran,
   middleware `role`, layout mobile-first, dashboard per peran, seeder akun
@@ -15,12 +15,13 @@ Selesai:
   cetak PDF (dompdf), dashboard ringkas, UAT per peran + IDOR, backup SQLite
 - Pasca-Fase 4: tema Terang/Gelap/Hijau/Sepia (ikuti sistem), token CSS, AA;
   data TA 2026/2027: 1.491 siswa di 34 rombel; 6 NISN TMP-* menunggu koreksi
-- Fase 5: deploy debian6 (lite) — web 9341, phpMyAdmin 9342, MySQL 9343
-  loopback; migrasi dari kosong, tes server 64 lulus, roster nyata ter-import,
-  backup MySQL + restore teruji; live di http://debian6-1:9341 (Tailnet)
-Berikutnya: operasional — ganti password admin server, buat akun
-piket/wali/kepala sungguhan, koreksi 6 NISN TMP-*, backup MySQL berkala
-Prompt fase: ~/Work/skill-agent-laravel/prompts/sias6/fase-5-deploy.md
+- P0 lokal: manajemen pengguna 4 peran (+penugasan, reset password, hapus
+  terjaga), profil saya + ganti password, profil sekolah (login & kop PDF)
+  (menu Guru lama tetap ada); migration school_profiles
+- Fase 5: deploy debian6 (lite) — web 9341, phpMyAdmin 9342, MySQL 9343 loopback;
+  migrasi dari kosong, tes server 64 lulus, roster nyata ter-import, backup teruji
+Berikutnya: minta update server bila siap (deploy kode + migrate school_profiles;
+tabel users TIDAK disync — akun sungguhan dibuat di server lewat menu Pengguna)
 Keputusan penting: satu role per user; data historis tidak dihapus (nonaktif)
 - Satu siswa hanya satu rombel per tahun ajaran; pindah = lepas rombel lama
 - Excel pakai openspout; PDF pakai barryvdh/laravel-dompdf
@@ -30,9 +31,8 @@ Keputusan penting: satu role per user; data historis tidak dihapus (nonaktif)
   waktu `Asia/Jakarta`; rekap memakai agregasi + pagination
 - Tema di `localStorage` (`sias6-theme`), default ikuti `prefers-color-scheme`;
   tanpa migration; PDF tetap bergaya terang
-- Server: profil lite (php artisan serve + podman MySQL), composer --no-dev,
-  `php8.4-sqlite3` terpasang agar `test.sh --server` bisa jalan
-Tes terakhir: lokal & server 64 lulus (311 assertion), Pint bersih
+- Server: profil lite (php artisan serve + podman MySQL), composer --no-dev
+Tes terakhir: lokal 77 lulus (364 assertion), Pint bersih, laravel.log kosong
 Backup: lokal backups/sias6-*-pre-*.sqlite.gz; server ~/backups/sias6-*.sql.gz
 Blocker: —
 

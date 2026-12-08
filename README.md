@@ -10,8 +10,15 @@ serta pembatasan akses yang ketat per peran (anti-IDOR).
 ## Fitur
 
 - **4 peran**: admin, guru piket, wali kelas, kepala sekolah.
-- **Master data**: tahun ajaran, semester, rombel, siswa, akun guru, pemetaan
-  wali kelas & guru piket.
+- **Master data**: tahun ajaran, semester, rombel, siswa, pemetaan wali kelas
+  & guru piket.
+- **Manajemen pengguna** (khusus admin): tambah/edit akun keempat peran,
+  reset password, aktif/nonaktifkan (hapus permanen hanya bila akun belum
+  dipakai dan tanpa penugasan), plus penugasan wali/piket dari form akun.
+- **Profil saya**: semua pengguna dapat mengubah nama/NIP/email (ganti email
+  wajib password lama) dan mengganti password sendiri.
+- **Profil sekolah**: identitas sekolah & kepala sekolah diatur admin; tampil
+  di halaman login dan kop laporan PDF.
 - **Import siswa dari Excel** (`.xlsx`, kolom `NISN, Nama, Kelas, Jenis Kelamin`)
   dengan laporan baris gagal; template bisa diunduh dari aplikasi.
 - **Absensi harian** per rombel: Hadir, Terlambat, Sakit, Izin, Alpa + catatan.

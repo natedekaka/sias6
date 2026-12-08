@@ -33,7 +33,7 @@
                 <a class="btn btn-ghost" href="{{ route('attendance.index') }}">Absensi</a>
                 <a class="btn btn-ghost" href="{{ route('reports.school') }}">Laporan</a>
                 <span class="badge">{{ auth()->user()->roleLabel() }}</span>
-                <span class="user-name">{{ auth()->user()->name }}</span>
+                <a class="btn btn-ghost" href="{{ route('profile.edit') }}" title="Profil saya">{{ auth()->user()->name }}</a>
             @endauth
 
             <details class="theme-menu">
@@ -91,7 +91,9 @@
                     <a href="{{ route('admin.rombels.index') }}" @class(['active' => request()->routeIs('admin.rombels.*')])>Rombel</a>
                     <a href="{{ route('admin.students.index') }}" @class(['active' => request()->routeIs('admin.students.index', 'admin.students.create', 'admin.students.edit')])>Siswa</a>
                     <a href="{{ route('admin.students.import.create') }}" @class(['active' => request()->routeIs('admin.students.import.*')])>Import Siswa</a>
+                    <a href="{{ route('admin.users.index') }}" @class(['active' => request()->routeIs('admin.users.*')])>Pengguna</a>
                     <a href="{{ route('admin.gurus.index') }}" @class(['active' => request()->routeIs('admin.gurus.*')])>Guru</a>
+                    <a href="{{ route('admin.school-profile.edit') }}" @class(['active' => request()->routeIs('admin.school-profile.*')])>Profil Sekolah</a>
                     <a href="{{ route('admin.holidays.index') }}" @class(['active' => request()->routeIs('admin.holidays.*')])>Hari Libur</a>
                 </nav>
             @endif

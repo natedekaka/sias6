@@ -4,8 +4,8 @@
 
 @section('content')
     <div class="auth-card">
-        <h1>Masuk SIAS6</h1>
-        <p class="muted">Sistem Informasi Absensi Siswa — SMA Negeri 6 Cimahi</p>
+        <h1>Masuk {{ $schoolProfile->app_name ?? 'SIAS6' }}</h1>
+        <p class="muted">Sistem Informasi Absensi Siswa — {{ $schoolProfile->school_name ?? 'SMA Negeri 6 Cimahi' }}</p>
 
         @if ($errors->any())
             <div class="alert alert-error">{{ $errors->first() }}</div>
