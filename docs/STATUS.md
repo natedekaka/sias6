@@ -15,9 +15,9 @@ Selesai:
   cetak PDF (dompdf), dashboard ringkas, UAT per peran + IDOR, backup SQLite
 - Pasca-Fase 4: tema Terang/Gelap/Hijau/Sepia (ikuti sistem), token CSS, AA;
   data TA 2026/2027: 1.491 siswa di 34 rombel; 6 NISN TMP-* menunggu koreksi
-- P0: manajemen pengguna 4 peran (+penugasan, reset password, hapus
-  terjaga), profil saya + ganti password, profil sekolah (login & kop PDF)
-  (menu Guru lama tetap ada); migration school_profiles
+- P0: manajemen pengguna 4 peran (+penugasan piket pilih-semua-rombel, reset
+  password, hapus terjaga), profil saya + ganti password, profil sekolah
+  (login & kop PDF) (menu Guru lama tetap ada); migration school_profiles
 - Fase 5: deploy debian6 (lite) — web 9341, phpMyAdmin 9342, MySQL 9343 loopback;
   migrasi dari kosong, tes server 64 lulus, roster nyata ter-import, backup teruji
 Berikutnya: buat akun piket/wali/kepala sungguhan di server (menu Pengguna),
@@ -32,7 +32,7 @@ Keputusan penting: satu role per user; data historis tidak dihapus (nonaktif)
 - Tema di `localStorage` (`sias6-theme`), default ikuti `prefers-color-scheme`;
   tanpa migration; PDF tetap bergaya terang
 - Server: profil lite (php artisan serve + podman MySQL), composer --no-dev
-Tes terakhir: lokal & server 77 lulus (364 assertion), Pint bersih
+Tes terakhir: lokal 79 lulus (370 assertion), Pint bersih, laravel.log kosong
 Backup: lokal backups/sias6-*-pre-*.sqlite.gz; server ~/backups/sias6-*.sql.gz
 Blocker: —
 

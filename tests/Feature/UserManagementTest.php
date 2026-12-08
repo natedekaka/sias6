@@ -89,6 +89,44 @@ class UserManagementTest extends TestCase
         ]);
     }
 
+    public function test_form_pengguna_memiliki_pilihan_semua_rombel_untuk_piket(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $this->rombel();
+
+        $this->actingAs($admin)
+            ->get(route('admin.users.create'))
+            ->assertOk()
+            ->assertSee('Pilih semua rombel')
+            ->assertSee('data-piket-select-all', false);
+    }
+
+    public function test_admin_dapat_menugaskan_piket_ke_semua_rombel_sekaligus(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $rombel = $this->rombel();
+        $rombelLain = Rombel::create([
+            'academic_year_id' => $rombel->academic_year_id,
+            'name' => 'X-2',
+            'level' => 'X',
+        ]);
+
+        $this->actingAs($admin)
+            ->post(route('admin.users.store'), [
+                'name' => 'Piket Semua',
+                'email' => 'piket.semua@sias6.local',
+                'role' => User::ROLE_GURU_PIKET,
+                'password' => 'rahasia123',
+                'password_confirmation' => 'rahasia123',
+                'is_active' => '1',
+                'piket_rombel_ids' => [$rombel->id, $rombelLain->id],
+            ])
+            ->assertRedirect(route('admin.users.index'));
+
+        $piket = User::where('email', 'piket.semua@sias6.local')->firstOrFail();
+        $this->assertSame(2, $piket->piketRombels()->count());
+    }
+
     public function test_nonadmin_tidak_dapat_mengelola_pengguna(): void
     {
         $wali = User::factory()->waliKelas()->create();

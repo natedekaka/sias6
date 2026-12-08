@@ -73,6 +73,10 @@
 
             <div data-role-section="guru_piket">
                 <span class="field-label">Rombel tugas piket</span>
+                <label class="checkbox">
+                    <input type="checkbox" data-piket-select-all>
+                    Pilih semua rombel
+                </label>
                 @forelse ($rombels as $rombel)
                     <label class="checkbox">
                         <input type="checkbox" name="piket_rombel_ids[]" value="{{ $rombel->id }}"
@@ -112,6 +116,26 @@
             }
             role.addEventListener('change', sync);
             sync();
+
+            var selectAll = document.querySelector('[data-piket-select-all]');
+            var boxes = Array.prototype.slice.call(
+                document.querySelectorAll('input[name="piket_rombel_ids[]"]')
+            );
+            if (selectAll && boxes.length) {
+                function syncSelectAll() {
+                    var checked = boxes.filter(function (box) { return box.checked; }).length;
+                    selectAll.checked = checked === boxes.length;
+                    selectAll.indeterminate = checked > 0 && checked < boxes.length;
+                }
+                selectAll.addEventListener('change', function () {
+                    boxes.forEach(function (box) { box.checked = selectAll.checked; });
+                    syncSelectAll();
+                });
+                boxes.forEach(function (box) {
+                    box.addEventListener('change', syncSelectAll);
+                });
+                syncSelectAll();
+            }
         })();
     </script>
 @endpush
