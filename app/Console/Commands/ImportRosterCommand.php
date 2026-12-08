@@ -242,6 +242,9 @@ class ImportRosterCommand extends Command
                 $rombels[$class] = $rombel;
             }
 
+            $yearRombelIds = Rombel::where('academic_year_id', $year->id)
+                ->pluck('id')->all();
+
             foreach ($sections as $class => $classRows) {
                 $rombel = $rombels[$class] ?? null;
 
@@ -272,9 +275,12 @@ class ImportRosterCommand extends Command
                         continue;
                     }
 
-                    $student->rombels()
-                        ->wherePivot('academic_year_id', $year->id)
-                        ->detach();
+                    // Lepas rombel lama pada tahun ajaran ini saja.
+                    // Tabel pivot tidak punya kolom academic_year_id, jadi
+                    // lepas berdasarkan id rombel tahun ini (aman SQLite/MySQL).
+                    if ($yearRombelIds !== []) {
+                        $student->rombels()->detach($yearRombelIds);
+                    }
                     $student->rombels()->syncWithoutDetaching([$rombel->id]);
                 }
             }

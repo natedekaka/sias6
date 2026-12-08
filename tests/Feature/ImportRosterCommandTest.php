@@ -127,6 +127,33 @@ class ImportRosterCommandTest extends TestCase
         $this->assertSame(0, Rombel::count());
     }
 
+    public function test_import_memindahkan_siswa_ke_rombel_baru_pada_tahun_yang_sama(): void
+    {
+        $year = $this->tahunAjaran();
+        $path = $this->fileRoster();
+
+        $rombelLama = Rombel::create([
+            'academic_year_id' => $year->id,
+            'name' => 'X-2',
+            'level' => 'X',
+        ]);
+        $siswa = Student::create([
+            'nisn' => '0100000001',
+            'name' => 'SISWA SATU',
+            'gender' => 'L',
+            'is_active' => true,
+        ]);
+        $siswa->rombels()->attach($rombelLama->id);
+
+        $this->artisan('students:import-roster', ['file' => $path, '--year' => '2026/2027'])
+            ->assertExitCode(0);
+
+        $rombelBaru = Rombel::where('name', 'X-1')->firstOrFail();
+        $this->assertTrue($siswa->fresh()->rombels()->whereKey($rombelBaru->id)->exists());
+        $this->assertFalse($siswa->fresh()->rombels()->whereKey($rombelLama->id)->exists());
+        $this->assertSame(1, $siswa->fresh()->rombels()->count());
+    }
+
     public function test_opsi_deactivate_demo_menonaktifkan_siswa_contoh(): void
     {
         $this->tahunAjaran();
