@@ -224,8 +224,8 @@ p {
 
 .brand-mark-logo {
     padding: 3px;
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: transparent;
+    border: 1px solid transparent;
 }
 
 .brand-mark-logo img {
@@ -252,7 +252,7 @@ p {
     overflow: hidden;
     margin-bottom: 0.4rem;
     border-radius: 16px;
-    background: #fff;
+    background: transparent;
 }
 
 .auth-logo img {

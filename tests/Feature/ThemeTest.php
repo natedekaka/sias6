@@ -67,6 +67,7 @@ class ThemeTest extends TestCase
         $this->assertStringContainsString('width: 96px;', $css);
         $this->assertStringContainsString('height: 96px;', $css);
         $this->assertStringContainsString('object-fit: contain;', $css);
+        $this->assertMatchesRegularExpression('/\.auth-logo\s*\{[^}]*background:\s*transparent;/s', $css);
     }
 
     public function test_navigasi_admin_memuat_ikon_dan_merek(): void
