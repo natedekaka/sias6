@@ -5,7 +5,11 @@
 @section('content')
     <div class="auth-layout">
         <aside class="auth-brand">
-            <span class="auth-brand-mark" aria-hidden="true">@include('partials.icon', ['name' => 'check'])</span>
+            @if (! empty($schoolProfile->logo_path))
+                <span class="auth-logo"><img src="{{ $schoolProfile->logoUrl() }}" alt="Logo {{ $schoolProfile->school_name ?? 'sekolah' }}"></span>
+            @else
+                <span class="auth-brand-mark" aria-hidden="true">@include('partials.icon', ['name' => 'check'])</span>
+            @endif
             <h1>{{ $schoolProfile->app_name ?? 'SIAS6' }}</h1>
             <p class="muted"><strong>{{ $schoolProfile->school_name ?? 'SMA Negeri 6 Cimahi' }}</strong></p>
             <p class="muted">Sistem Informasi Absensi Siswa</p>

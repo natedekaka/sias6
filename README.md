@@ -17,8 +17,8 @@ serta pembatasan akses yang ketat per peran (anti-IDOR).
   dipakai dan tanpa penugasan), plus penugasan wali/piket dari form akun.
 - **Profil saya**: semua pengguna dapat mengubah nama/NIP/email (ganti email
   wajib password lama) dan mengganti password sendiri.
-- **Profil sekolah**: identitas sekolah & kepala sekolah diatur admin; tampil
-  di halaman login dan kop laporan PDF.
+- **Profil sekolah**: identitas sekolah & kepala sekolah diatur admin, logo
+  dapat diunggah/diganti/dihapus; tampil di topbar, login, dan kop PDF.
 - **Import siswa dari Excel** (`.xlsx`, kolom `NISN, Nama, Kelas, Jenis Kelamin`)
   dengan laporan baris gagal; template bisa diunduh dari aplikasi.
 - **Absensi harian** per rombel: Hadir, Terlambat, Sakit, Izin, Alpa + catatan.

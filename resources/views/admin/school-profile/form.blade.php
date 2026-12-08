@@ -11,7 +11,7 @@
     </div>
 
     <div class="form-card">
-        <form method="POST" action="{{ route('admin.school-profile.update') }}">
+        <form method="POST" action="{{ route('admin.school-profile.update') }}" enctype="multipart/form-data">
             @csrf
             @method('PUT')
 
@@ -57,6 +57,20 @@
                     @error('principal_nip') <p class="field-error">{{ $message }}</p> @enderror
                 </div>
             </div>
+
+            <label for="logo">Logo sekolah (PNG, JPG, WEBP, atau SVG, maksimal 2 MB)</label>
+            <input id="logo" type="file" name="logo" accept=".png,.jpg,.jpeg,.webp,.svg,image/png,image/jpeg,image/webp,image/svg+xml">
+            @error('logo') <p class="field-error">{{ $message }}</p> @enderror
+
+            @if ($schoolProfile->logo_path)
+                <p>
+                    <img class="school-logo-preview" src="{{ $schoolProfile->logoUrl() }}" alt="Logo sekolah saat ini">
+                </p>
+                <label class="checkbox">
+                    <input type="checkbox" name="remove_logo" value="1">
+                    Hapus logo saat ini
+                </label>
+            @endif
 
             <div class="form-actions">
                 <button class="btn btn-primary" type="submit">@include('partials.icon', ['name' => 'check']) Simpan profil sekolah</button>

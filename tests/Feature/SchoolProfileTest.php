@@ -2,8 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\SchoolProfile;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class SchoolProfileTest extends TestCase
@@ -59,5 +62,52 @@ class SchoolProfileTest extends TestCase
         auth()->logout();
 
         $this->get(route('login'))->assertOk()->assertSee('SMA Uji Coba');
+    }
+
+    public function test_admin_dapat_mengunggah_logo_sekolah(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->put(route('admin.school-profile.update'), [
+                'school_name' => 'SMA Negeri 6 Cimahi',
+                'app_name' => 'SIAS6',
+                'logo' => UploadedFile::fake()->image('logo.png', 128, 128),
+            ])
+            ->assertRedirect(route('admin.school-profile.edit'));
+
+        $profile = SchoolProfile::current();
+        $this->assertNotNull($profile->logo_path);
+        $this->assertStringStartsWith('school-logos/', $profile->logo_path);
+        Storage::disk('public')->assertExists($profile->logo_path);
+    }
+
+    public function test_admin_dapat_menghapus_logo_sekolah(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('school-logos/lama.png', 'isi-logo');
+        SchoolProfile::current()->update(['logo_path' => 'school-logos/lama.png']);
+        $admin = User::factory()->admin()->create();
+
+        $this->actingAs($admin)
+            ->put(route('admin.school-profile.update'), [
+                'school_name' => 'SMA Negeri 6 Cimahi',
+                'app_name' => 'SIAS6',
+                'remove_logo' => '1',
+            ])
+            ->assertRedirect(route('admin.school-profile.edit'));
+
+        $this->assertNull(SchoolProfile::current()->logo_path);
+        Storage::disk('public')->assertMissing('school-logos/lama.png');
+    }
+
+    public function test_logo_tampil_di_halaman_login(): void
+    {
+        SchoolProfile::current()->update(['logo_path' => 'school-logos/logo.png']);
+
+        $this->get(route('login'))
+            ->assertOk()
+            ->assertSee('storage/school-logos/logo.png', false);
     }
 }

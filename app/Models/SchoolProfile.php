@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
     'email',
     'principal_name',
     'principal_nip',
+    'logo_path',
 ])]
 class SchoolProfile extends Model
 {
@@ -26,5 +27,13 @@ class SchoolProfile extends Model
                 'school_name' => 'SMA Negeri 6 Cimahi',
                 'app_name' => 'SIAS6',
             ]);
+    }
+
+    /**
+     * URL logo sekolah, atau null bila belum ada.
+     */
+    public function logoUrl(): ?string
+    {
+        return $this->logo_path ? asset('storage/'.$this->logo_path) : null;
     }
 }

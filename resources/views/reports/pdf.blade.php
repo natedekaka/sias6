@@ -9,6 +9,7 @@
         h1 { font-size: 15px; margin: 0 0 2px; }
         .sub { color: #555; margin: 0; font-size: 10px; }
         .head { border-bottom: 2px solid #1d4ed8; padding-bottom: 6px; margin-bottom: 10px; }
+        .kop-logo { height: 42px; width: auto; margin-bottom: 6px; }
         .meta { margin-bottom: 8px; font-size: 9px; }
         table { width: 100%; border-collapse: collapse; }
         th, td { border: 1px solid #999; padding: 3px 4px; text-align: left; }
@@ -21,6 +22,9 @@
 </head>
 <body>
     <div class="head">
+        @if (! empty($schoolProfile->logo_path) && file_exists(public_path('storage/'.$schoolProfile->logo_path)))
+            <img class="kop-logo" src="{{ public_path('storage/'.$schoolProfile->logo_path) }}" alt="">
+        @endif
         <h1>Rekap Kehadiran Sekolah</h1>
         <p class="sub">{{ $schoolProfile->school_name ?? 'SMA Negeri 6 Cimahi' }} &middot; {{ $month->translatedFormat('F Y') }}</p>
         @if (! empty($schoolProfile->principal_name))
