@@ -14,7 +14,9 @@ class AuthenticationTest extends TestCase
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('Masuk SIAS6');
+            ->assertSee('Masuk SIAS6')
+            ->assertSee('data-password-toggle', false)
+            ->assertSee('Lihat');
     }
 
     public function test_pengguna_dapat_masuk_dan_diarahkan_ke_dashboard_perannya(): void

@@ -19,8 +19,14 @@
                    autocomplete="username" required autofocus>
 
             <label for="password">Password</label>
-            <input id="password" type="password" name="password"
-                   autocomplete="current-password" required>
+            <div class="password-field">
+                <input id="password" type="password" name="password"
+                       autocomplete="current-password" required>
+                <button class="password-toggle" type="button"
+                        data-password-toggle aria-controls="password" aria-pressed="false">
+                    Lihat
+                </button>
+            </div>
 
             <label class="checkbox">
                 <input type="checkbox" name="remember" value="1">
@@ -33,3 +39,22 @@
         <p class="hint">Akun dikelola oleh administrator sekolah.</p>
     </div>
 @endsection
+
+@push('scripts')
+    <script>
+        document.querySelectorAll('[data-password-toggle]').forEach((button) => {
+            const input = document.getElementById(button.getAttribute('aria-controls'));
+
+            if (!input) {
+                return;
+            }
+
+            button.addEventListener('click', () => {
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                button.textContent = show ? 'Sembunyikan' : 'Lihat';
+                button.setAttribute('aria-pressed', show ? 'true' : 'false');
+            });
+        });
+    </script>
+@endpush
