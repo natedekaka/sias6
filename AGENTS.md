@@ -55,6 +55,9 @@ cd ~/Work/skill-agent-laravel
 6. Validasi server-side dengan pesan Indonesia; jangan bocorkan stack trace.
 7. `./bin/test.sh sias6` wajib hijau sebelum fase dinyatakan selesai.
 8. Jangan menambah paket, queue, API, atau Redis tanpa kebutuhan nyata.
+9. Setiap perubahan selesai diuji: commit dan **push ke `origin`** (GitHub
+   `natedekaka/sias6`). Hook `post-commit` juga otomatis push; jangan biarkan
+   ada commit tertinggal lokal.
 
 ## Fase & hemat token
 
