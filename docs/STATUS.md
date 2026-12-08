@@ -3,9 +3,8 @@
 Diperbarui: 2026-12-08
 Fase aktif: 5 — selesai (deploy server debian6, live)
 Selesai:
-- Fase 0: scaffold lokal (Laravel 13, SQLite, admin, tes bawaan)
-- Fase 1: auth manual, role 4 peran, middleware `role`, layout mobile-first,
-  dashboard per peran, seeder akun contoh
+- Fase 0–1: scaffold lokal (Laravel 13, SQLite), auth manual, role 4 peran,
+  middleware `role`, layout mobile-first, dashboard per peran, seeder akun
 - Fase 2: master data (tahun ajaran, semester, rombel, siswa, guru), pemetaan
   wali kelas & guru piket, import Excel siswa (openspout), laporan gagal,
   template, seeder contoh
@@ -35,8 +34,7 @@ Keputusan penting:
 - Server: profil lite (php artisan serve + podman MySQL), composer --no-dev,
   `php8.4-sqlite3` terpasang agar `test.sh --server` bisa jalan
 Tes terakhir: lokal & server 64 lulus (311 assertion), Pint bersih
-Backup: lokal backups/sias6-*-pre-*.sqlite.gz; server
-/home/exam/backups/sias6-20261208-1400.sql.gz (restore teruji)
+Backup: lokal backups/sias6-*-pre-*.sqlite.gz; server ~/backups/sias6-*.sql.gz
 Blocker: —
 
 Aturan: maksimal 40 baris. Timpa isinya setiap akhir fase, jangan menambah
