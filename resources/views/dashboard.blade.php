@@ -34,12 +34,12 @@
                 <p>{{ auth()->user()->name }}</p>
             </div>
             <div class="card">
-                <h2>Fase 2 aktif</h2>
-                <p>Master data dan import siswa sudah tersedia untuk administrator.</p>
+                <h2>Fase 3 aktif</h2>
+                <p>Absensi harian, audit perubahan, dan rekap sudah tersedia.</p>
             </div>
             <div class="card">
                 <h2>Berikutnya</h2>
-                <p>Absensi harian dan rekap akan ditambahkan pada fase berikutnya.</p>
+                <p>Laporan, export, dan UAT akan ditambahkan pada fase berikutnya.</p>
             </div>
         </div>
     @endisset

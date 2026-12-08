@@ -1,9 +1,12 @@
 <?php
 
 use App\Http\Controllers\AcademicYearController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\AttendanceReportController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuruController;
+use App\Http\Controllers\HolidayController;
 use App\Http\Controllers\RombelController;
 use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\StudentController;
@@ -43,7 +46,17 @@ Route::get('/kepala', [DashboardController::class, 'kepala'])
     ->middleware(['auth', 'role:kepala_sekolah'])
     ->name('kepala.dashboard');
 
+Route::middleware('auth')->group(function () {
+    Route::get('/absensi', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::get('/absensi/{rombel}', [AttendanceController::class, 'show'])->name('attendance.show');
+    Route::post('/absensi/{rombel}', [AttendanceController::class, 'store'])->name('attendance.store');
+    Route::get('/absensi/{rombel}/rekap', [AttendanceReportController::class, 'daily'])->name('attendance.report.daily');
+    Route::get('/absensi/{rombel}/rekap-bulanan', [AttendanceReportController::class, 'monthly'])->name('attendance.report.monthly');
+});
+
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::resource('holidays', HolidayController::class)->only(['index', 'store', 'destroy']);
+
     Route::get('students/import', [StudentImportController::class, 'create'])->name('students.import.create');
     Route::post('students/import', [StudentImportController::class, 'store'])->name('students.import.store');
     Route::get('students/import/template', [StudentImportController::class, 'template'])->name('students.import.template');

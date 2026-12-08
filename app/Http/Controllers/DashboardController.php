@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\AcademicYear;
+use App\Models\Attendance;
 use App\Models\Rombel;
 use App\Models\Student;
 use App\Models\User;
@@ -19,6 +20,7 @@ class DashboardController extends Controller
                 'Siswa aktif' => Student::where('is_active', true)->count(),
                 'Rombel' => Rombel::count(),
                 'Guru' => User::whereIn('role', [User::ROLE_WALI_KELAS, User::ROLE_GURU_PIKET])->count(),
+                'Absensi hari ini' => Attendance::whereDate('date', today())->count(),
                 'Tahun ajaran aktif' => AcademicYear::where('is_active', true)->value('name') ?? '—',
             ],
         ]);

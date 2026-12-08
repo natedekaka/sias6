@@ -481,3 +481,137 @@ input[type="file"]:focus {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* --- Absensi --- */
+.quick-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+}
+
+.quick-days .tag {
+    text-decoration: none;
+}
+
+.attendance-table td {
+    vertical-align: middle;
+}
+
+.status-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+}
+
+.status-pill {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    margin: 0 !important;
+    font-weight: 500 !important;
+    cursor: pointer;
+}
+
+.status-pill input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.status-pill span {
+    display: inline-block;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    font-size: 0.78rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.status-pill input:checked + span {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+    font-weight: 600;
+}
+
+.status-pill input:focus-visible + span {
+    outline: 2px solid #bfdbfe;
+}
+
+.note-input {
+    width: 100%;
+    min-width: 120px;
+    padding: 0.45rem 0.55rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.status-tag {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-hadir {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+.status-terlambat {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.status-sakit {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.status-izin {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.status-alpa {
+    background: var(--error-bg);
+    color: var(--error-text);
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+}
+
+.summary-card {
+    border-left: 4px solid var(--border);
+}
+
+.status-border-hadir {
+    border-left-color: #10b981;
+}
+
+.status-border-terlambat {
+    border-left-color: #f59e0b;
+}
+
+.status-border-sakit {
+    border-left-color: #0ea5e9;
+}
+
+.status-border-izin {
+    border-left-color: #8b5cf6;
+}
+
+.status-border-alpa {
+    border-left-color: #ef4444;
+}

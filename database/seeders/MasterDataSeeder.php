@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\AcademicYear;
+use App\Models\Holiday;
 use App\Models\Rombel;
 use App\Models\Semester;
 use App\Models\Student;
@@ -33,6 +34,11 @@ class MasterDataSeeder extends Seeder
         Semester::updateOrCreate(
             ['academic_year_id' => $year->id, 'name' => 'Genap'],
             ['is_active' => false],
+        );
+
+        Holiday::firstOrCreate(
+            ['date' => '2026-08-17'],
+            ['name' => 'Hari Kemerdekaan Republik Indonesia'],
         );
 
         $wali = User::firstOrCreate(

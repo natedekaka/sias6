@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['nisn', 'name', 'gender', 'is_active'])]
 class Student extends Model
@@ -27,6 +28,11 @@ class Student extends Model
     public function rombels(): BelongsToMany
     {
         return $this->belongsToMany(Rombel::class)->withTimestamps();
+    }
+
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class);
     }
 
     public function genderLabel(): string
