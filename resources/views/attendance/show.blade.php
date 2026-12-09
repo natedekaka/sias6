@@ -47,6 +47,28 @@
         </div>
     @endif
 
+    @if ($students->isNotEmpty())
+        <div class="attendance-summary">
+            <span><strong>Terabsen {{ $recordedCount }}/{{ $students->count() }}</strong></span>
+            @foreach ($statuses as $value => $label)
+                <span>{{ $label }} {{ $statusCounts[$value] ?? 0 }}</span>
+            @endforeach
+            <span>Belum diabsen {{ $unrecordedCount }}</span>
+        </div>
+
+        @if ($canRecord && $isSchoolDay)
+            @if ($unrecordedCount > 0)
+                <form class="attendance-magic" method="POST" action="{{ route('attendance.presentAll', $rombel) }}">
+                    @csrf
+                    <input type="hidden" name="date" value="{{ $date->toDateString() }}">
+                    <button class="btn btn-primary" type="submit">@include('partials.icon', ['name' => 'check']) Tandai Semua Hadir ({{ $unrecordedCount }} siswa)</button>
+                </form>
+            @else
+                <p class="hint-inline">@include('partials.icon', ['name' => 'check']) Semua siswa sudah terabsen.</p>
+            @endif
+        @endif
+    @endif
+
     <div class="table-wrap">
         @if ($students->isEmpty())
             <p class="empty">Belum ada siswa aktif di rombel ini.</p>
@@ -97,7 +119,6 @@
 
                 <div class="form-actions" style="padding: 0.75rem 0.8rem;">
                     <button class="btn btn-primary" type="submit">Simpan Absensi</button>
-                    <button class="btn btn-secondary" type="button" id="all-present">Semua Hadir</button>
                 </div>
             </form>
         @else
@@ -132,13 +153,3 @@
         @endif
     </div>
 @endsection
-
-@push('scripts')
-    <script>
-        document.getElementById('all-present')?.addEventListener('click', () => {
-            document.querySelectorAll('input[type="radio"][value="hadir"]').forEach((input) => {
-                input.checked = true;
-            });
-        });
-    </script>
-@endpush

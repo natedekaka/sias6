@@ -46,6 +46,75 @@ class AttendanceTest extends TestCase
         ]);
     }
 
+    public function test_tombol_sakti_mengisi_hanya_siswa_yang_belum_terabsen(): void
+    {
+        $s = $this->attendanceScenario();
+        $sakit = $s['students']->first();
+        Attendance::create([
+            'student_id' => $sakit->id,
+            'rombel_id' => $s['rombel']->id,
+            'date' => '2026-12-08',
+            'status' => 'sakit',
+            'note' => 'Demam',
+            'recorded_by' => $s['piket']->id,
+        ]);
+
+        $this->actingAs($s['piket'])
+            ->post(route('attendance.presentAll', $s['rombel']), ['date' => '2026-12-08'])
+            ->assertRedirect(route('attendance.show', ['rombel' => $s['rombel'], 'date' => '2026-12-08']))
+            ->assertSessionHas('status', '2 siswa ditandai Hadir. Siswa yang sudah berstatus lain tidak diubah.');
+
+        $this->assertDatabaseCount('attendances', 3);
+        $this->assertDatabaseHas('attendances', [
+            'student_id' => $sakit->id,
+            'status' => 'sakit',
+            'note' => 'Demam',
+        ]);
+        $this->assertDatabaseHas('attendances', [
+            'student_id' => $s['students']->get(1)->id,
+            'status' => 'hadir',
+            'recorded_by' => $s['piket']->id,
+        ]);
+
+        // Klik kedua tidak menggandakan data.
+        $this->actingAs($s['piket'])
+            ->post(route('attendance.presentAll', $s['rombel']), ['date' => '2026-12-08'])
+            ->assertSessionHas('status', 'Semua siswa sudah terabsen; tidak ada siswa yang ditandai.');
+
+        $this->assertDatabaseCount('attendances', 3);
+    }
+
+    public function test_tombol_sakti_ditolak_untuk_wali_piket_lain_dan_akhir_pekan(): void
+    {
+        $s = $this->attendanceScenario();
+
+        $this->actingAs($s['wali'])
+            ->post(route('attendance.presentAll', $s['rombel']), ['date' => '2026-12-08'])
+            ->assertForbidden();
+
+        $this->actingAs($s['otherPiket'])
+            ->post(route('attendance.presentAll', $s['rombel']), ['date' => '2026-12-08'])
+            ->assertForbidden();
+
+        $this->actingAs($s['piket'])
+            ->post(route('attendance.presentAll', $s['rombel']), ['date' => '2026-12-12'])
+            ->assertForbidden();
+
+        $this->assertDatabaseCount('attendances', 0);
+    }
+
+    public function test_halaman_absensi_menampilkan_tombol_sakti_dan_ringkas_progres(): void
+    {
+        $s = $this->attendanceScenario();
+
+        $this->actingAs($s['piket'])
+            ->get(route('attendance.show', ['rombel' => $s['rombel'], 'date' => '2026-12-08']))
+            ->assertOk()
+            ->assertSee('Tandai Semua Hadir (3 siswa)')
+            ->assertSee('Terabsen 0/3')
+            ->assertSee('Belum diabsen 3');
+    }
+
     public function test_guru_piket_tidak_dapat_menyentuh_rombel_lain(): void
     {
         $s = $this->attendanceScenario();

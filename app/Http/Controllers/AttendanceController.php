@@ -55,11 +55,16 @@ class AttendanceController extends Controller
             ->get()
             ->keyBy('student_id');
 
+        $relevant = $attendances->only($students->pluck('id')->all());
+
         return view('attendance.show', [
             'rombel' => $rombel->load('academicYear'),
             'date' => $date,
             'students' => $students,
             'attendances' => $attendances,
+            'recordedCount' => $relevant->count(),
+            'unrecordedCount' => $students->count() - $relevant->count(),
+            'statusCounts' => $relevant->countBy('status'),
             'canRecord' => Gate::allows('record', [$rombel, $date]),
             'isSchoolDay' => app(SchoolCalendar::class)->isSchoolDay($date),
             'recentDays' => app(SchoolCalendar::class)->recentDays(7),
@@ -149,6 +154,56 @@ class AttendanceController extends Controller
         return redirect()
             ->route('attendance.show', ['rombel' => $rombel, 'date' => $date->toDateString()])
             ->with('status', $pesan);
+    }
+
+    /**
+     * Tombol sakti: tandai semua siswa yang belum terabsen sebagai Hadir.
+     * Siswa yang sudah memiliki catatan tidak diubah.
+     */
+    public function presentAll(Request $request, Rombel $rombel): RedirectResponse
+    {
+        $data = $request->validate([
+            'date' => ['required', 'date_format:Y-m-d'],
+        ]);
+
+        $date = Carbon::createFromFormat('Y-m-d', $data['date'])->startOfDay();
+        Gate::authorize('record', [$rombel, $date]);
+
+        $created = DB::transaction(function () use ($date, $rombel) {
+            $recordedIds = Attendance::query()
+                ->where('rombel_id', $rombel->id)
+                ->whereDate('date', $date)
+                ->pluck('student_id')
+                ->all();
+
+            $missingIds = $rombel->students()
+                ->where('is_active', true)
+                ->whereNotIn('students.id', $recordedIds)
+                ->pluck('students.id')
+                ->all();
+
+            foreach ($missingIds as $studentId) {
+                Attendance::create([
+                    'student_id' => $studentId,
+                    'rombel_id' => $rombel->id,
+                    'date' => $date,
+                    'status' => Attendance::STATUS_HADIR,
+                    'note' => null,
+                    'recorded_by' => auth()->id(),
+                ]);
+            }
+
+            return count($missingIds);
+        });
+
+        $redirect = redirect()
+            ->route('attendance.show', ['rombel' => $rombel, 'date' => $date->toDateString()]);
+
+        if ($created > 0) {
+            return $redirect->with('status', "{$created} siswa ditandai Hadir. Siswa yang sudah berstatus lain tidak diubah.");
+        }
+
+        return $redirect->with('status', 'Semua siswa sudah terabsen; tidak ada siswa yang ditandai.');
     }
 
     private function resolveDate(Request $request): Carbon

@@ -58,6 +58,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/absensi', [AttendanceController::class, 'index'])->name('attendance.index');
     Route::get('/absensi/{rombel}', [AttendanceController::class, 'show'])->name('attendance.show');
     Route::post('/absensi/{rombel}', [AttendanceController::class, 'store'])->name('attendance.store');
+    Route::post('/absensi/{rombel}/semua-hadir', [AttendanceController::class, 'presentAll'])->name('attendance.presentAll');
     Route::get('/absensi/{rombel}/rekap', [AttendanceReportController::class, 'daily'])->name('attendance.report.daily');
     Route::get('/absensi/{rombel}/rekap-bulanan', [AttendanceReportController::class, 'monthly'])->name('attendance.report.monthly');
     Route::get('/laporan', [SchoolReportController::class, 'index'])->name('reports.school');
