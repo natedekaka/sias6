@@ -80,6 +80,7 @@ class SchoolReportController extends Controller
         $rows = $this->service->summary($selectedRombels, $start, $end);
 
         return [
+            'dailyTrend' => $this->service->dailyTrend($selectedRombels, $start, $end),
             'month' => $month,
             'start' => $start,
             'end' => $end,

@@ -70,6 +70,60 @@
         @endforeach
     </div>
 
+    <section class="report-charts" aria-label="Grafik rekap sekolah">
+        <div class="card">
+            <h2>Komposisi Status</h2>
+            @if ($totals['total'] > 0)
+                <div class="status-stack" role="img" aria-label="Diagram komposisi status absensi bulan ini">
+                    @foreach ($statuses as $value => $label)
+                        @if ($totals['counts'][$value] > 0)
+                            <span class="status-segment status-{{ $value }}"
+                                  style="width: {{ number_format($totals['counts'][$value] / $totals['total'] * 100, 2, '.', '') }}%"
+                                  title="{{ $label }}: {{ $totals['counts'][$value] }} ({{ round($totals['counts'][$value] / $totals['total'] * 100) }}%)"></span>
+                        @endif
+                    @endforeach
+                </div>
+                <ul class="chart-legend">
+                    @foreach ($statuses as $value => $label)
+                        <li>
+                            <span class="chart-dot status-{{ $value }}" aria-hidden="true"></span>
+                            {{ $label }} <strong>{{ $totals['counts'][$value] }}</strong>
+                            ({{ $totals['total'] ? round($totals['counts'][$value] / $totals['total'] * 100) : 0 }}%)
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="empty">Belum ada data tercatat pada bulan ini.</p>
+            @endif
+        </div>
+
+        <div class="card">
+            <h2>Kehadiran Harian</h2>
+            @if ($dailyTrend !== [])
+                @php($chartWidth = max(560, count($dailyTrend) * 44))
+                <div class="chart-scroll">
+                    <svg class="daily-chart-svg" viewBox="0 0 {{ $chartWidth }} 165" role="img" aria-label="Grafik batang persentase kehadiran harian bulan ini">
+                        <title>Persentase kehadiran per hari tercatat</title>
+                        <line class="chart-axis" x1="10" x2="{{ $chartWidth - 10 }}" y1="130" y2="130" stroke-width="1" />
+                        @foreach ($dailyTrend as $index => $day)
+                            @php($slot = ($chartWidth - 20) / count($dailyTrend))
+                            @php($x = 10 + $index * $slot + ($slot - 24) / 2)
+                            @php($y = 130 - $day['percentage'])
+                            <rect class="daily-bar-rect" x="{{ number_format($x, 2, '.', '') }}" y="{{ $y }}" width="24" height="{{ $day['percentage'] }}" rx="4">
+                                <title>{{ $day['date']->translatedFormat('d F Y') }}: {{ $day['present'] }}/{{ $day['recorded'] }} hadir ({{ $day['percentage'] }}%)</title>
+                            </rect>
+                            <text x="{{ number_format($x + 12, 2, '.', '') }}" y="{{ $y - 6 }}" text-anchor="middle">{{ $day['percentage'] }}%</text>
+                            <text x="{{ number_format($x + 12, 2, '.', '') }}" y="148" text-anchor="middle">{{ $day['date']->format('d/m') }}</text>
+                        @endforeach
+                    </svg>
+                </div>
+                <p class="hint-inline">Hanya tanggal tercatat yang digambar.</p>
+            @else
+                <p class="empty">Belum ada data tercatat pada bulan ini.</p>
+            @endif
+        </div>
+    </section>
+
     <h2 class="section-title">Ringkasan per rombel</h2>
     <div class="table-wrap">
         @if ($rows === [])

@@ -117,6 +117,49 @@ class SchoolReportService
     }
 
     /**
+     * Tren kehadiran harian: persentase (hadir + terlambat) per tanggal
+     * tercatat pada rentang yang diminta.
+     *
+     * @param  Collection<int, Rombel>  $rombels
+     * @return array<int, array{date: Carbon, recorded: int, present: int, percentage: int}>
+     */
+    public function dailyTrend(Collection $rombels, Carbon $start, Carbon $end): array
+    {
+        $ids = $rombels->pluck('id')->all();
+
+        if ($ids === []) {
+            return [];
+        }
+
+        $rows = Attendance::query()
+            ->whereIn('rombel_id', $ids)
+            ->betweenDates($start, $end)
+            ->selectRaw('DATE(date) as day, status, COUNT(*) as total')
+            ->groupBy('day', 'status')
+            ->orderBy('day')
+            ->get()
+            ->groupBy('day');
+
+        $trend = [];
+
+        foreach ($rows as $day => $dayRows) {
+            $byStatus = $dayRows->pluck('total', 'status');
+            $recorded = (int) $dayRows->sum('total');
+            $present = (int) ($byStatus[Attendance::STATUS_HADIR] ?? 0)
+                + (int) ($byStatus[Attendance::STATUS_TERLAMBAT] ?? 0);
+
+            $trend[] = [
+                'date' => Carbon::parse($day)->startOfDay(),
+                'recorded' => $recorded,
+                'present' => $present,
+                'percentage' => $recorded > 0 ? (int) round($present / $recorded * 100) : 0,
+            ];
+        }
+
+        return $trend;
+    }
+
+    /**
      * Rincian absensi dengan status tertentu, dipaginasi.
      */
     public function details(Collection $rombels, Carbon $start, Carbon $end, string $status): LengthAwarePaginator

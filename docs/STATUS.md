@@ -17,7 +17,7 @@ Selesai:
   data TA 2026/2027: 1.491 siswa di 34 rombel; 6 NISN TMP-* menunggu koreksi
 - P0: manajemen pengguna 4 peran (+penugasan piket pilih-semua, reset password,
   hapus terjaga), profil saya + ganti password, profil sekolah (logo), rekap siswa,
-  modernisasi Fase A+B (ikon, login 2 kolom, sidebar+drawer), tombol sakti absensi
+  modernisasi Fase A+B (ikon, login 2 kolom, sidebar+drawer), tombol sakti absensi, grafik laporan
 - Fase 5: deploy debian6 (lite) — web 9341, phpMyAdmin 9342, MySQL 9343 loopback;
   migrasi dari kosong, tes server 64 lulus, roster nyata ter-import, backup teruji
 Berikutnya: buat akun piket/wali/kepala sungguhan di server (menu Pengguna),
@@ -32,7 +32,7 @@ Keputusan penting: satu role per user; data historis tidak dihapus (nonaktif)
 - Tema di `localStorage` (`sias6-theme`), default ikuti `prefers-color-scheme`;
   tanpa migration; PDF tetap bergaya terang
 - Server: profil lite (php artisan serve + podman MySQL), composer --no-dev
-Tes terakhir: lokal & server 100 lulus (476 assertion), Pint bersih
+Tes terakhir: lokal 102 lulus (484 assertion), Pint bersih, laravel.log kosong
 Backup: lokal backups/sias6-*-pre-*.sqlite.gz; server ~/backups/sias6-*.sql.gz
 Blocker: —
 

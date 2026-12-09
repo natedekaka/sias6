@@ -24,7 +24,8 @@ serta pembatasan akses yang ketat per peran (anti-IDOR).
 - **Absensi harian** per rombel: Hadir, Terlambat, Sakit, Izin, Alpa + catatan.
   Satu baris per siswa per tanggal; koreksi status dicatat di tabel audit.
 - **Rekap harian & bulanan**, rekap seluruh sekolah dengan filter bulan,
-  rombel, dan status.
+  rombel, dan status, dilengkapi grafik komposisi status dan kehadiran
+  harian di tampilan web.
 - **Rekap per siswa**: cari nama/NISN pada rombel yang berhak dilihat,
   atur rentang tanggal bebas, lihat total per status, persentase, dan
   rincian tanggal + catatan (piket sesuai rombel assigned, wali sesuai

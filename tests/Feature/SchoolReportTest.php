@@ -67,6 +67,42 @@ class SchoolReportTest extends TestCase
         $response->assertSee('X-1')->assertSee('X-2');
     }
 
+    public function test_grafik_laporan_dan_tren_harian_terhitung_dari_agregasi(): void
+    {
+        $s = $this->attendanceScenario();
+        $this->seedAttendances($s);
+
+        $this->actingAs($s['admin'])
+            ->get(route('reports.school', ['month' => '2026-12']))
+            ->assertOk()
+            ->assertViewHas('dailyTrend', fn (array $trend) => count($trend) === 2
+                && $trend[0]['date']->format('Y-m-d') === '2026-12-01'
+                && $trend[0]['recorded'] === 2
+                && $trend[0]['present'] === 1
+                && $trend[0]['percentage'] === 50
+                && $trend[1]['date']->format('Y-m-d') === '2026-12-02'
+                && $trend[1]['recorded'] === 3
+                && $trend[1]['present'] === 2
+                && $trend[1]['percentage'] === 67)
+            ->assertSee('Komposisi Status')
+            ->assertSee('Kehadiran Harian')
+            ->assertSee('50%')
+            ->assertSee('67%');
+    }
+
+    public function test_tren_harian_wali_hanya_menghitung_rombel_binaannya(): void
+    {
+        $s = $this->attendanceScenario();
+        $this->seedAttendances($s);
+
+        $this->actingAs($s['wali'])
+            ->get(route('reports.school', ['month' => '2026-12']))
+            ->assertOk()
+            ->assertViewHas('dailyTrend', fn (array $trend) => count($trend) === 2
+                && $trend[0]['percentage'] === 50
+                && $trend[1]['percentage'] === 50);
+    }
+
     public function test_filter_rombel_dan_status_membatasi_hasil(): void
     {
         $s = $this->attendanceScenario();
