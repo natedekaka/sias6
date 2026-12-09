@@ -114,6 +114,34 @@
     color-scheme: light;
 }
 
+[data-theme="ungu"] {
+    --bg: #f3f0fa;
+    --surface: #ffffff;
+    --surface-alt: #f6f2fc;
+    --text: #2e2145;
+    --muted: #6a5c84;
+    --border: #ddd3ee;
+    --primary: #7c3aed;
+    --primary-dark: #6d28d9;
+    --on-primary: #ffffff;
+    --input-bg: #ffffff;
+    --table-head-bg: #f6f2fc;
+    --row-hover-bg: #f1ebfb;
+    --badge-bg: #ede9fe;
+    --badge-text: #5b21b6;
+    --tag-bg: #f1ebfb;
+    --tag-text: #584a75;
+    --focus-ring: #c4b5fd;
+    --hover-border: #b49add;
+    --toggle-hover: #ede9fe;
+    --success-bg: #ecfdf5;
+    --success-text: #047857;
+    --error-bg: #fef2f2;
+    --error-text: #b91c1c;
+    --error-border: #fecaca;
+    color-scheme: light;
+}
+
 [data-theme="sepia"] {
     --bg: #f5efe2;
     --surface: #fffaf0;
@@ -1293,6 +1321,10 @@ input[type="file"]:focus {
 
 .theme-dot-hijau {
     background: #047857;
+}
+
+.theme-dot-ungu {
+    background: #7c3aed;
 }
 
 .theme-dot-sepia {

@@ -26,6 +26,7 @@ class ThemeTest extends TestCase
         $this->actingAs($user)
             ->get('/admin')
             ->assertOk()
+            ->assertSee('data-theme-choice="ungu"', false)
             ->assertSee('data-theme-choice="sepia"', false)
             ->assertSee('Pilih tema tampilan', false);
     }
@@ -34,7 +35,7 @@ class ThemeTest extends TestCase
     {
         $css = file_get_contents(public_path('css/app.css'));
 
-        foreach (['gelap', 'hijau', 'sepia'] as $theme) {
+        foreach (['gelap', 'hijau', 'ungu', 'sepia'] as $theme) {
             $this->assertStringContainsString('[data-theme="'.$theme.'"]', $css);
         }
 

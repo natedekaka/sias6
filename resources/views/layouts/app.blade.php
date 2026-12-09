@@ -8,7 +8,7 @@
     <title>@yield('title', 'Beranda') — SIAS6</title>
     <script>
         (function () {
-            var themes = ['terang', 'gelap', 'hijau', 'sepia'];
+            var themes = ['terang', 'gelap', 'hijau', 'ungu', 'sepia'];
             var pref = 'system';
 
             try {
@@ -115,8 +115,8 @@
     <script>
         (function () {
             var storageKey = 'sias6-theme';
-            var themes = ['terang', 'gelap', 'hijau', 'sepia'];
-            var colors = { terang: '#f4f6fb', gelap: '#0b1220', hijau: '#f0f7f2', sepia: '#f5efe2' };
+            var themes = ['terang', 'gelap', 'hijau', 'ungu', 'sepia'];
+            var colors = { terang: '#f4f6fb', gelap: '#0b1220', hijau: '#f0f7f2', ungu: '#f3f0fa', sepia: '#f5efe2' };
             var meta = document.querySelector('meta[name="theme-color"]');
             var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 

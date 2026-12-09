@@ -29,7 +29,7 @@ serta pembatasan akses yang ketat per peran (anti-IDOR).
 - **Dashboard**: kehadiran hari ini, kelas yang belum diabsen, siswa Alpa
   terbanyak, dan tautan cepat ke absensi.
 - **Hari libur**: tanggal libur tidak bisa diisi absensi.
-- **4 tema tampilan**: Terang, Gelap, Hijau, Sepia, plus opsi "Ikuti sistem";
+- **5 tema tampilan**: Terang, Gelap, Hijau, Ungu, Sepia, plus opsi "Ikuti sistem";
   pilihan disimpan di perangkat (localStorage).
 
 ## Peran dan hak akses
@@ -152,7 +152,7 @@ app/Policies/           otorisasi per peran & kepemilikan rombel
 app/Services/           logika rekap, export, absensi
 database/migrations/    skema; database/seeders/ data contoh
 resources/views/        Blade (layout, auth, admin, absensi, laporan)
-public/css/app.css      seluruh gaya + token 4 tema
+public/css/app.css      seluruh gaya + token 5 tema
 docs/                   kontrak kebutuhan dan status pengembangan
 ```
 

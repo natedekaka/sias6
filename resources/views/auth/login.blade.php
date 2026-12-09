@@ -19,7 +19,7 @@
             <ul class="auth-points">
                 <li>Absensi harian per rombel</li>
                 <li>Rekap, export Excel, dan cetak PDF</li>
-                <li>Empat tema tampilan</li>
+                <li>Lima tema tampilan</li>
             </ul>
         </aside>
 

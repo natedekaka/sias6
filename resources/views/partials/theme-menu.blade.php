@@ -17,6 +17,10 @@
             <span class="theme-dot theme-dot-hijau" aria-hidden="true"></span>
             Hijau
         </button>
+        <button type="button" class="theme-choice" data-theme-choice="ungu" aria-pressed="false">
+            <span class="theme-dot theme-dot-ungu" aria-hidden="true"></span>
+            Ungu
+        </button>
         <button type="button" class="theme-choice" data-theme-choice="sepia" aria-pressed="false">
             <span class="theme-dot theme-dot-sepia" aria-hidden="true"></span>
             Sepia

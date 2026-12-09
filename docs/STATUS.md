@@ -13,7 +13,7 @@ Selesai:
   bulanan, tombol semua hadir
 - Fase 4: rekap sekolah (filter bulan/rombel/status + rincian), export Excel,
   cetak PDF (dompdf), dashboard ringkas, UAT per peran + IDOR, backup SQLite
-- Pasca-Fase 4: tema Terang/Gelap/Hijau/Sepia (ikuti sistem), token CSS, AA;
+- Pasca-Fase 4: tema Terang/Gelap/Hijau/Ungu/Sepia (ikuti sistem), token CSS, AA;
   data TA 2026/2027: 1.491 siswa di 34 rombel; 6 NISN TMP-* menunggu koreksi
 - P0: manajemen pengguna 4 peran (+penugasan piket pilih-semua, reset password,
   hapus terjaga), profil saya + ganti password, profil sekolah (logo; login & PDF),
@@ -32,7 +32,7 @@ Keputusan penting: satu role per user; data historis tidak dihapus (nonaktif)
 - Tema di `localStorage` (`sias6-theme`), default ikuti `prefers-color-scheme`;
   tanpa migration; PDF tetap bergaya terang
 - Server: profil lite (php artisan serve + podman MySQL), composer --no-dev
-Tes terakhir: lokal & server 95 lulus (451 assertion), Pint bersih
+Tes terakhir: lokal 95 lulus (453 assertion), Pint bersih, laravel.log kosong
 Backup: lokal backups/sias6-*-pre-*.sqlite.gz; server ~/backups/sias6-*.sql.gz
 Blocker: —
 
