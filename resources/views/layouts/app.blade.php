@@ -25,89 +25,92 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-    <header class="topbar">
-        <a class="brand" href="{{ route('home') }}">
-            @if (! empty($schoolProfile?->logo_path))
-                <span class="brand-mark brand-mark-logo"><img src="{{ $schoolProfile->logoUrl() }}" alt=""></span>
-            @else
-                <span class="brand-mark" aria-hidden="true">@include('partials.icon', ['name' => 'check'])</span>
-            @endif
-            SIAS6
-        </a>
-
-        <div class="topbar-user">
-            @auth
-                <a class="btn btn-ghost" href="{{ route('attendance.index') }}">@include('partials.icon', ['name' => 'attendance']) Absensi</a>
-                <a class="btn btn-ghost" href="{{ route('reports.school') }}">@include('partials.icon', ['name' => 'chart']) Laporan</a>
-                <span class="badge">{{ auth()->user()->roleLabel() }}</span>
-                <a class="btn btn-ghost" href="{{ route('profile.edit') }}" title="Profil saya">@include('partials.icon', ['name' => 'user']) {{ auth()->user()->name }}</a>
-            @endauth
-
-            <details class="theme-menu">
-                <summary class="btn btn-ghost" title="Ganti tema tampilan">@include('partials.icon', ['name' => 'sun']) Tema</summary>
-                <div class="theme-menu-list" role="group" aria-label="Pilih tema tampilan">
-                    <button type="button" class="theme-choice" data-theme-choice="system" aria-pressed="false">
-                        <span class="theme-dot theme-dot-system" aria-hidden="true"></span>
-                        Ikuti sistem
-                    </button>
-                    <button type="button" class="theme-choice" data-theme-choice="terang" aria-pressed="false">
-                        <span class="theme-dot theme-dot-terang" aria-hidden="true"></span>
-                        Terang
-                    </button>
-                    <button type="button" class="theme-choice" data-theme-choice="gelap" aria-pressed="false">
-                        <span class="theme-dot theme-dot-gelap" aria-hidden="true"></span>
-                        Gelap
-                    </button>
-                    <button type="button" class="theme-choice" data-theme-choice="hijau" aria-pressed="false">
-                        <span class="theme-dot theme-dot-hijau" aria-hidden="true"></span>
-                        Hijau
-                    </button>
-                    <button type="button" class="theme-choice" data-theme-choice="sepia" aria-pressed="false">
-                        <span class="theme-dot theme-dot-sepia" aria-hidden="true"></span>
-                        Sepia
-                    </button>
-                </div>
-            </details>
-
-            @auth
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button class="btn btn-ghost" type="submit">@include('partials.icon', ['name' => 'logout']) Keluar</button>
-                </form>
-            @endauth
-        </div>
-    </header>
-
-    <main class="container">
-        @if (session('status'))
-            <div class="alert alert-success">{{ session('status') }}</div>
-        @endif
-
-        @if (session('error'))
-            <div class="alert alert-error">{{ session('error') }}</div>
-        @endif
-
+    <div class="app-shell {{ auth()->check() ? 'app-shell-auth' : '' }}">
         @auth
-            @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN)
-                <nav class="subnav" aria-label="Menu master data">
-                    <a href="{{ route('admin.dashboard') }}" @class(['active' => request()->routeIs('admin.dashboard')])>@include('partials.icon', ['name' => 'grid']) Dashboard</a>
-                    <a href="{{ route('attendance.index') }}" @class(['active' => request()->routeIs('attendance.*')])>@include('partials.icon', ['name' => 'attendance']) Absensi</a>
-                    <a href="{{ route('reports.school') }}" @class(['active' => request()->routeIs('reports.*')])>@include('partials.icon', ['name' => 'chart']) Laporan</a>
-                    <a href="{{ route('admin.academic-years.index') }}" @class(['active' => request()->routeIs('admin.academic-years.*')])>@include('partials.icon', ['name' => 'calendar']) Tahun Ajaran</a>
-                    <a href="{{ route('admin.semesters.index') }}" @class(['active' => request()->routeIs('admin.semesters.*')])>@include('partials.icon', ['name' => 'book']) Semester</a>
-                    <a href="{{ route('admin.rombels.index') }}" @class(['active' => request()->routeIs('admin.rombels.*')])>@include('partials.icon', ['name' => 'users']) Rombel</a>
-                    <a href="{{ route('admin.students.index') }}" @class(['active' => request()->routeIs('admin.students.index', 'admin.students.create', 'admin.students.edit')])>@include('partials.icon', ['name' => 'student']) Siswa</a>
-                    <a href="{{ route('admin.students.import.create') }}" @class(['active' => request()->routeIs('admin.students.import.*')])>@include('partials.icon', ['name' => 'upload']) Import Siswa</a>
-                    <a href="{{ route('admin.users.index') }}" @class(['active' => request()->routeIs('admin.users.*')])>@include('partials.icon', ['name' => 'user']) Pengguna</a>
-                    <a href="{{ route('admin.gurus.index') }}" @class(['active' => request()->routeIs('admin.gurus.*')])>@include('partials.icon', ['name' => 'briefcase']) Guru</a>
-                    <a href="{{ route('admin.school-profile.edit') }}" @class(['active' => request()->routeIs('admin.school-profile.*')])>@include('partials.icon', ['name' => 'building']) Profil Sekolah</a>
-                    <a href="{{ route('admin.holidays.index') }}" @class(['active' => request()->routeIs('admin.holidays.*')])>@include('partials.icon', ['name' => 'calendar-x']) Hari Libur</a>
+            <aside class="sidebar" id="app-sidebar" aria-label="Navigasi utama">
+                <div class="sidebar-brand">
+                    @include('partials.brand')
+                </div>
+
+                <a class="sidebar-user" href="{{ route('profile.edit') }}">
+                    <span class="sidebar-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 1)) }}</span>
+                    <span class="sidebar-user-text">
+                        <span class="sidebar-user-name">{{ auth()->user()->name }}</span>
+                        <span class="sidebar-user-role">{{ auth()->user()->roleLabel() }}</span>
+                    </span>
+                </a>
+
+                <nav class="sidebar-nav" aria-label="Menu aplikasi">
+                    <div class="sidebar-group">
+                        <p class="sidebar-group-label">Utama</p>
+                        <a class="sidebar-link{{ request()->routeIs(auth()->user()->dashboardRoute()) ? ' active' : '' }}" href="{{ route(auth()->user()->dashboardRoute()) }}">@include('partials.icon', ['name' => 'grid']) Dashboard</a>
+                        <a class="sidebar-link{{ request()->routeIs('attendance.*') ? ' active' : '' }}" href="{{ route('attendance.index') }}">@include('partials.icon', ['name' => 'attendance']) Absensi</a>
+                        <a class="sidebar-link{{ request()->routeIs('reports.*') ? ' active' : '' }}" href="{{ route('reports.school') }}">@include('partials.icon', ['name' => 'chart']) Laporan</a>
+                    </div>
+
+                    @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN)
+                        <div class="sidebar-group">
+                            <p class="sidebar-group-label">Master Data</p>
+                            <a class="sidebar-link{{ request()->routeIs('admin.academic-years.*') ? ' active' : '' }}" href="{{ route('admin.academic-years.index') }}">@include('partials.icon', ['name' => 'calendar']) Tahun Ajaran</a>
+                            <a class="sidebar-link{{ request()->routeIs('admin.semesters.*') ? ' active' : '' }}" href="{{ route('admin.semesters.index') }}">@include('partials.icon', ['name' => 'book']) Semester</a>
+                            <a class="sidebar-link{{ request()->routeIs('admin.rombels.*') ? ' active' : '' }}" href="{{ route('admin.rombels.index') }}">@include('partials.icon', ['name' => 'users']) Rombel</a>
+                            <a class="sidebar-link{{ request()->routeIs('admin.students.index', 'admin.students.create', 'admin.students.edit') ? ' active' : '' }}" href="{{ route('admin.students.index') }}">@include('partials.icon', ['name' => 'student']) Siswa</a>
+                            <a class="sidebar-link{{ request()->routeIs('admin.students.import.*') ? ' active' : '' }}" href="{{ route('admin.students.import.create') }}">@include('partials.icon', ['name' => 'upload']) Import Siswa</a>
+                            <a class="sidebar-link{{ request()->routeIs('admin.holidays.*') ? ' active' : '' }}" href="{{ route('admin.holidays.index') }}">@include('partials.icon', ['name' => 'calendar-x']) Hari Libur</a>
+                        </div>
+
+                        <div class="sidebar-group">
+                            <p class="sidebar-group-label">Sistem</p>
+                            <a class="sidebar-link{{ request()->routeIs('admin.users.*') ? ' active' : '' }}" href="{{ route('admin.users.index') }}">@include('partials.icon', ['name' => 'user']) Pengguna</a>
+                            <a class="sidebar-link{{ request()->routeIs('admin.gurus.*') ? ' active' : '' }}" href="{{ route('admin.gurus.index') }}">@include('partials.icon', ['name' => 'briefcase']) Guru</a>
+                            <a class="sidebar-link{{ request()->routeIs('admin.school-profile.*') ? ' active' : '' }}" href="{{ route('admin.school-profile.edit') }}">@include('partials.icon', ['name' => 'building']) Profil Sekolah</a>
+                        </div>
+                    @endif
                 </nav>
-            @endif
+
+                <div class="sidebar-foot">
+                    @include('partials.theme-menu')
+
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="btn btn-ghost sidebar-logout" type="submit">@include('partials.icon', ['name' => 'logout']) Keluar</button>
+                    </form>
+                </div>
+            </aside>
+
+            <div class="sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
         @endauth
 
-        @yield('content')
-    </main>
+        <div class="app-main">
+            <header class="topbar">
+                <div class="topbar-start">
+                    @auth
+                        <button class="btn btn-ghost sidebar-toggle" type="button" data-sidebar-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Buka menu navigasi">
+                            @include('partials.icon', ['name' => 'menu']) <span>Menu</span>
+                        </button>
+                    @endauth
+
+                    @include('partials.brand')
+                </div>
+
+                <div class="topbar-user">
+                    @include('partials.theme-menu')
+                </div>
+            </header>
+
+            <main class="container">
+                @if (session('status'))
+                    <div class="alert alert-success">{{ session('status') }}</div>
+                @endif
+
+                @if (session('error'))
+                    <div class="alert alert-error">{{ session('error') }}</div>
+                @endif
+
+                @yield('content')
+            </main>
+        </div>
+    </div>
 
     <script>
         (function () {
@@ -186,6 +189,51 @@
                     }
                 });
             });
+        })();
+
+        (function () {
+            var toggles = document.querySelectorAll('[data-sidebar-toggle]');
+            var backdrop = document.querySelector('[data-sidebar-backdrop]');
+
+            function setOpen(open) {
+                document.body.classList.toggle('sidebar-open', open);
+                toggles.forEach(function (button) {
+                    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+                });
+            }
+
+            toggles.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    setOpen(!document.body.classList.contains('sidebar-open'));
+                });
+            });
+
+            if (backdrop) {
+                backdrop.addEventListener('click', function () {
+                    setOpen(false);
+                });
+            }
+
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape') {
+                    setOpen(false);
+                }
+            });
+
+            if (window.matchMedia) {
+                var desktop = window.matchMedia('(min-width: 1024px)');
+                var onChange = function () {
+                    if (desktop.matches) {
+                        setOpen(false);
+                    }
+                };
+
+                if (desktop.addEventListener) {
+                    desktop.addEventListener('change', onChange);
+                } else if (desktop.addListener) {
+                    desktop.addListener(onChange);
+                }
+            }
         })();
     </script>
 
