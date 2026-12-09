@@ -45,7 +45,8 @@
                         <p class="sidebar-group-label">Utama</p>
                         <a class="sidebar-link{{ request()->routeIs(auth()->user()->dashboardRoute()) ? ' active' : '' }}" href="{{ route(auth()->user()->dashboardRoute()) }}">@include('partials.icon', ['name' => 'grid']) Dashboard</a>
                         <a class="sidebar-link{{ request()->routeIs('attendance.*') ? ' active' : '' }}" href="{{ route('attendance.index') }}">@include('partials.icon', ['name' => 'attendance']) Absensi</a>
-                        <a class="sidebar-link{{ request()->routeIs('reports.*') ? ' active' : '' }}" href="{{ route('reports.school') }}">@include('partials.icon', ['name' => 'chart']) Laporan</a>
+                        <a class="sidebar-link{{ request()->routeIs('reports.school', 'reports.school.*') ? ' active' : '' }}" href="{{ route('reports.school') }}">@include('partials.icon', ['name' => 'chart']) Laporan</a>
+                        <a class="sidebar-link{{ request()->routeIs('reports.student') ? ' active' : '' }}" href="{{ route('reports.student') }}">@include('partials.icon', ['name' => 'student']) Rekap Siswa</a>
                     </div>
 
                     @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN)

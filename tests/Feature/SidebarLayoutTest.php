@@ -22,6 +22,7 @@ class SidebarLayoutTest extends TestCase
             ->assertSee('Master Data')
             ->assertSee('Sistem')
             ->assertSee('Profil Sekolah')
+            ->assertSee('Rekap Siswa')
             ->assertSee('Pengguna');
     }
 

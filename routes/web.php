@@ -14,6 +14,7 @@ use App\Http\Controllers\SchoolReportController;
 use App\Http\Controllers\SemesterController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\StudentImportController;
+use App\Http\Controllers\StudentRecapController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -63,6 +64,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/absensi/{rombel}/rekap', [AttendanceReportController::class, 'daily'])->name('attendance.report.daily');
     Route::get('/absensi/{rombel}/rekap-bulanan', [AttendanceReportController::class, 'monthly'])->name('attendance.report.monthly');
     Route::get('/laporan', [SchoolReportController::class, 'index'])->name('reports.school');
+    Route::get('/rekap-siswa', [StudentRecapController::class, 'show'])->name('reports.student');
     Route::get('/laporan/export', [SchoolReportController::class, 'export'])->name('reports.school.export');
     Route::get('/laporan/pdf', [SchoolReportController::class, 'pdf'])->name('reports.school.pdf');
 });

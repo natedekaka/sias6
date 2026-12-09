@@ -25,6 +25,10 @@ serta pembatasan akses yang ketat per peran (anti-IDOR).
   Satu baris per siswa per tanggal; koreksi status dicatat di tabel audit.
 - **Rekap harian & bulanan**, rekap seluruh sekolah dengan filter bulan,
   rombel, dan status.
+- **Rekap per siswa**: cari nama/NISN pada rombel yang berhak dilihat,
+  atur rentang tanggal bebas, lihat total per status, persentase, dan
+  rincian tanggal + catatan (piket sesuai rombel assigned, wali sesuai
+  rombel binaan).
 - **Export Excel** (openspout) dan **cetak PDF** (dompdf) untuk rekap sekolah.
 - **Dashboard**: kehadiran hari ini, kelas yang belum diabsen, siswa Alpa
   terbanyak, dan tautan cepat ke absensi.
