@@ -56,6 +56,7 @@ Route::middleware('auth')->group(function () {
     Route::put('/profil/password', [ProfileController::class, 'updatePassword'])->name('profile.password');
 
     Route::get('/absensi', [AttendanceController::class, 'index'])->name('attendance.index');
+    Route::post('/absensi/semua-hadir', [AttendanceController::class, 'presentAllRombels'])->name('attendance.presentAllRombels');
     Route::get('/absensi/{rombel}', [AttendanceController::class, 'show'])->name('attendance.show');
     Route::post('/absensi/{rombel}', [AttendanceController::class, 'store'])->name('attendance.store');
     Route::post('/absensi/{rombel}/semua-hadir', [AttendanceController::class, 'presentAll'])->name('attendance.presentAll');

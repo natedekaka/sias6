@@ -2,9 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\AcademicYear;
 use App\Models\Attendance;
 use App\Models\AttendanceAudit;
 use App\Models\Holiday;
+use App\Models\Rombel;
+use App\Models\Student;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Tests\Concerns\CreatesAttendanceData;
@@ -113,6 +116,93 @@ class AttendanceTest extends TestCase
             ->assertSee('Tandai Semua Hadir (3 siswa)')
             ->assertSee('Terabsen 0/3')
             ->assertSee('Belum diabsen 3');
+    }
+
+    public function test_tombol_sakti_global_mengisi_semua_rombel_terpetakan_piket(): void
+    {
+        $s = $this->attendanceScenario();
+        $s['piket']->piketRombels()->attach($s['otherRombel']->id);
+
+        $sakit = $s['students']->first();
+        Attendance::create([
+            'student_id' => $sakit->id,
+            'rombel_id' => $s['rombel']->id,
+            'date' => '2026-12-08',
+            'status' => 'sakit',
+            'note' => 'Demam',
+            'recorded_by' => $s['piket']->id,
+        ]);
+
+        $this->actingAs($s['piket'])
+            ->get(route('attendance.index', ['date' => '2026-12-08']))
+            ->assertOk()
+            ->assertSee('Tandai Semua Hadir di Semua Rombel (3 siswa · 2 rombel)')
+            ->assertSee('Sebagian 1/3');
+
+        $this->actingAs($s['piket'])
+            ->post(route('attendance.presentAllRombels'), ['date' => '2026-12-08'])
+            ->assertRedirect(route('attendance.index', ['date' => '2026-12-08']))
+            ->assertSessionHas('status', '3 siswa di 2 rombel ditandai Hadir. Siswa yang sudah terabsen tidak diubah.');
+
+        // X-1: 2 baru + 1 sakit lama. X-2: outsider ikut terisi 1.
+        $this->assertDatabaseCount('attendances', 4);
+        $this->assertDatabaseHas('attendances', [
+            'student_id' => $sakit->id,
+            'rombel_id' => $s['rombel']->id,
+            'status' => 'sakit',
+            'note' => 'Demam',
+        ]);
+        $this->assertDatabaseHas('attendances', [
+            'student_id' => $s['outsider']->id,
+            'rombel_id' => $s['otherRombel']->id,
+            'status' => 'hadir',
+        ]);
+
+        // Klik kedua tidak menggandakan.
+        $this->actingAs($s['piket'])
+            ->post(route('attendance.presentAllRombels'), ['date' => '2026-12-08']);
+        $this->assertDatabaseCount('attendances', 4);
+    }
+
+    public function test_tombol_sakti_global_ditolak_wali_dan_tidak_mengisi_tahun_lalu(): void
+    {
+        $s = $this->attendanceScenario();
+
+        $this->actingAs($s['wali'])
+            ->post(route('attendance.presentAllRombels'), ['date' => '2026-12-08'])
+            ->assertForbidden();
+
+        $this->assertDatabaseCount('attendances', 0);
+
+        // Admin: rombel tahun ajaran lama tidak ikut terisi global.
+        $oldYear = AcademicYear::create([
+            'name' => '2025/2026',
+            'start_date' => '2025-07-14',
+            'end_date' => '2026-06-26',
+            'is_active' => false,
+        ]);
+        $oldRombel = Rombel::create([
+            'academic_year_id' => $oldYear->id,
+            'name' => 'LAMA-1',
+            'level' => 'XII',
+        ]);
+        $oldStudent = Student::create([
+            'nisn' => '0060000099',
+            'name' => 'Siswa Lama',
+            'gender' => 'L',
+            'is_active' => true,
+        ]);
+        $oldStudent->rombels()->attach($oldRombel->id);
+
+        $this->actingAs($s['admin'])
+            ->post(route('attendance.presentAllRombels'), ['date' => '2026-12-08'])
+            ->assertRedirect(route('attendance.index', ['date' => '2026-12-08']));
+
+        $this->assertDatabaseMissing('attendances', ['student_id' => $oldStudent->id]);
+        $this->assertDatabaseHas('attendances', [
+            'student_id' => $s['students']->first()->id,
+            'status' => 'hadir',
+        ]);
     }
 
     public function test_guru_piket_tidak_dapat_menyentuh_rombel_lain(): void
